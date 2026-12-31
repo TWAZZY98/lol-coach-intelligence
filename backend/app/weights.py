@@ -11,13 +11,13 @@ def _shares(table: dict[str, float]) -> dict[str, float]:
 
 # Composition score: what makes a five-champion draft good on paper.
 COMPOSITION_WEIGHTS = _shares({
-    "synergy": 0.26,
+    "synergy": 0.14,
     "matchups": 0.12,
     "crowd_control": 0.09,
-    "frontline": 0.02,
+    "frontline": 0.09,
     "engage": 0.08,
     "damage_balance": 0.08,
-    "teamfight": 0.30,
+    "teamfight": 0.08,
     "scaling": 0.08,
     "early_game": 0.08,
     "objective": 0.07,
@@ -28,7 +28,7 @@ COMPOSITION_WEIGHTS = _shares({
 # Pick suggestions for the team on turn.
 PICK_WEIGHTS = _shares({
     "composition": 0.24,
-    "synergy": 0.15,
+    "synergy": 0.21,
     "counter": 0.21,
     "role_fit": 0.12,
     "opponent": 0.12,
@@ -38,9 +38,9 @@ PICK_WEIGHTS = _shares({
 
 # Ban suggestions: the same parts seen from the opponent's side, led by what the opponent really plays.
 BAN_WEIGHTS = _shares({
-    "opponent": 0.20,
+    "opponent": 0.38,
     "counter": 0.20,
-    "synergy": 0.26,
+    "synergy": 0.16,
     "composition": 0.10,
     "flexibility": 0.10,
     "role_fit": 0.06,
