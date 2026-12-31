@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+/* Two surfaces (charcoal page, navy panels), two team colours, one positive and one caution colour.
+   Red and blue always mean a team; never use them for generic emphasis. */
+@theme {
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', sans-serif;
+
+  --color-page: #0f1115;
+  --color-panel: #151a24;
+  --color-raised: #1c2331;
+  --color-line: #262f40;
+  --color-line-strong: #3a4660;
+
+  --color-ink: #e9edf5;
+  --color-ink-2: #a8b2c5;
+  --color-ink-3: #7e8aa1;
+
+  --color-blue-team: #4d8dff;
+  --color-blue-dim: #16264a;
+  --color-red-team: #f0525f;
+  --color-red-dim: #431b25;
+  --color-good: #3fbf7f;
+  --color-good-dim: #14352a;
+  --color-warn: #e0a83e;
+  --color-warn-dim: #38290f;
+  --color-accent: #d6dde9;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+}
+
+@layer base {
+  html { background: var(--color-page); color: var(--color-ink); color-scheme: dark; }
+  body { font-family: var(--font-sans); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  ::selection { background: var(--color-line-strong); }
+}
+
+@utility num { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,4924 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "LoL Coach Intelligence API",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/v1/champions": {
+   "get": {
+    "tags": [
+     "champions"
+    ],
+    "summary": "List Champions",
+    "operationId": "list_champions_api_v1_champions_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChampionCatalogue"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/champions/sync": {
+   "post": {
+    "tags": [
+     "champions"
+    ],
+    "summary": "Sync",
+    "operationId": "sync_api_v1_champions_sync_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ChampionCatalogue"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/series": {
+   "get": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "List Series",
+    "operationId": "list_series_api_v1_series_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SeriesSummary"
+         },
+         "type": "array",
+         "title": "Response List Series Api V1 Series Get"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Create Series",
+    "operationId": "create_series_api_v1_series_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SeriesCreate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeriesState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/series/{series_id}": {
+   "get": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Get Series",
+    "operationId": "get_series_api_v1_series__series_id__get",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeriesState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Patch Series",
+    "operationId": "patch_series_api_v1_series__series_id__patch",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SeriesPatch"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeriesState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Delete Series",
+    "operationId": "delete_series_api_v1_series__series_id__delete",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/series/{series_id}/clone": {
+   "post": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Clone Series",
+    "operationId": "clone_series_api_v1_series__series_id__clone_post",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CloneRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeriesState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/series/{series_id}/games/{number}": {
+   "patch": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Patch Game",
+    "operationId": "patch_game_api_v1_series__series_id__games__number__patch",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     },
+     {
+      "name": "number",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Number"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GamePatch"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeriesState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/series/{series_id}/games/{number}/actions": {
+   "post": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Act",
+    "operationId": "act_api_v1_series__series_id__games__number__actions_post",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     },
+     {
+      "name": "number",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Number"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ActionRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeriesState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/series/{series_id}/games/{number}/undo": {
+   "post": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Undo",
+    "operationId": "undo_api_v1_series__series_id__games__number__undo_post",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     },
+     {
+      "name": "number",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeriesState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/series/{series_id}/games/{number}/redo": {
+   "post": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Redo",
+    "operationId": "redo_api_v1_series__series_id__games__number__redo_post",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     },
+     {
+      "name": "number",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeriesState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/series/{series_id}/games/{number}/reset": {
+   "post": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Reset",
+    "operationId": "reset_api_v1_series__series_id__games__number__reset_post",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     },
+     {
+      "name": "number",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeriesState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/series/{series_id}/games/{number}/roles": {
+   "put": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Set Roles",
+    "operationId": "set_roles_api_v1_series__series_id__games__number__roles_put",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     },
+     {
+      "name": "number",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Number"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RolesRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeriesState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/series/{series_id}/games/{number}/auto-action": {
+   "post": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Auto Action",
+    "description": "Play the current step with the top recommendation for whichever team is on turn.",
+    "operationId": "auto_action_api_v1_series__series_id__games__number__auto_action_post",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     },
+     {
+      "name": "number",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeriesState"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/series/{series_id}/games/{number}/evaluation": {
+   "get": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Evaluation",
+    "operationId": "evaluation_api_v1_series__series_id__games__number__evaluation_get",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     },
+     {
+      "name": "number",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DraftEvaluation"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/series/{series_id}/games/{number}/recommendations": {
+   "get": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Recommendations",
+    "description": "Defaults to the team on turn. With `side`, gives pick suggestions for that side.",
+    "operationId": "recommendations_api_v1_series__series_id__games__number__recommendations_get",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     },
+     {
+      "name": "number",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Number"
+      }
+     },
+     {
+      "name": "side",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/Side"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Side"
+      }
+     },
+     {
+      "name": "role",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/Role"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Role"
+      }
+     },
+     {
+      "name": "champions",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Score only these, for comparison",
+       "title": "Champions"
+      },
+      "description": "Score only these, for comparison"
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 30,
+       "minimum": 1,
+       "default": 8,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RecommendationSet"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/series/{series_id}/games/{number}/pool": {
+   "get": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Pool",
+    "operationId": "pool_api_v1_series__series_id__games__number__pool_get",
+    "parameters": [
+     {
+      "name": "series_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Series Id"
+      }
+     },
+     {
+      "name": "number",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Number"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PoolOutlook"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/draft/evaluate": {
+   "post": {
+    "tags": [
+     "draft"
+    ],
+    "summary": "Evaluate",
+    "operationId": "evaluate_api_v1_draft_evaluate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EvaluateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DraftEvaluation"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sources": {
+   "get": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Get Sources",
+    "operationId": "get_sources_api_v1_sources_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SourceInfo"
+         },
+         "type": "array",
+         "title": "Response Get Sources Api V1 Sources Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/datasets": {
+   "get": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Get Datasets",
+    "operationId": "get_datasets_api_v1_datasets_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/DatasetInfo"
+         },
+         "type": "array",
+         "title": "Response Get Datasets Api V1 Datasets Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/datasets/{dataset_id}": {
+   "delete": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Delete Dataset",
+    "operationId": "delete_dataset_api_v1_datasets__dataset_id__delete",
+    "parameters": [
+     {
+      "name": "dataset_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Dataset Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/file": {
+   "post": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Import File",
+    "operationId": "import_file_api_v1_imports_file_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_import_file_api_v1_imports_file_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/sample": {
+   "post": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Import Sample",
+    "operationId": "import_sample_api_v1_imports_sample_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportResult"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/riot": {
+   "post": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Import Riot",
+    "operationId": "import_riot_api_v1_imports_riot_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RiotImportRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/manual": {
+   "post": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Import Manual",
+    "operationId": "import_manual_api_v1_imports_manual_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MatchRecord"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/teams": {
+   "get": {
+    "tags": [
+     "teams"
+    ],
+    "summary": "Get Teams",
+    "operationId": "get_teams_api_v1_teams_get",
+    "parameters": [
+     {
+      "name": "search",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 80,
+       "default": "",
+       "title": "Search"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/TeamSummary"
+         },
+         "title": "Response Get Teams Api V1 Teams Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/teams/clusters": {
+   "get": {
+    "tags": [
+     "teams"
+    ],
+    "summary": "Get Clusters",
+    "operationId": "get_clusters_api_v1_teams_clusters_get",
+    "parameters": [
+     {
+      "name": "sample",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Sample"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ClusterResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/teams/{team_id}/profile": {
+   "get": {
+    "tags": [
+     "teams"
+    ],
+    "summary": "Get Profile",
+    "operationId": "get_profile_api_v1_teams__team_id__profile_get",
+    "parameters": [
+     {
+      "name": "team_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Team Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TeamProfile"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/teams/{team_id}/saved": {
+   "put": {
+    "tags": [
+     "teams"
+    ],
+    "summary": "Put Saved",
+    "operationId": "put_saved_api_v1_teams__team_id__saved_put",
+    "parameters": [
+     {
+      "name": "team_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Team Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SavedUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TeamSummary"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/teams/{team_id}/reports": {
+   "post": {
+    "tags": [
+     "reports"
+    ],
+    "summary": "Create Report",
+    "operationId": "create_report_api_v1_teams__team_id__reports_post",
+    "parameters": [
+     {
+      "name": "team_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Team Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ScoutingReport"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports": {
+   "get": {
+    "tags": [
+     "reports"
+    ],
+    "summary": "Get Reports",
+    "operationId": "get_reports_api_v1_reports_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ReportSummary"
+         },
+         "type": "array",
+         "title": "Response Get Reports Api V1 Reports Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports/{report_id}": {
+   "get": {
+    "tags": [
+     "reports"
+    ],
+    "summary": "Get Report",
+    "operationId": "get_report_api_v1_reports__report_id__get",
+    "parameters": [
+     {
+      "name": "report_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Report Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ScoutingReport"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "reports"
+    ],
+    "summary": "Delete Report",
+    "operationId": "delete_report_api_v1_reports__report_id__delete",
+    "parameters": [
+     {
+      "name": "report_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Report Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/health": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Health",
+    "operationId": "health_api_v1_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "type": "object",
+         "title": "Response Health Api V1 Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "ActionRequest": {
+    "properties": {
+     "champion_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Champion Id"
+     },
+     "expected_step": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expected Step",
+      "description": "Rejects the action if the draft moved on meanwhile"
+     }
+    },
+    "type": "object",
+    "title": "ActionRequest"
+   },
+   "ActionType": {
+    "type": "string",
+    "enum": [
+     "BAN",
+     "PICK"
+    ],
+    "title": "ActionType"
+   },
+   "Archetype": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "confidence": {
+      "type": "string",
+      "title": "Confidence",
+      "description": "low | medium | high"
+     },
+     "explanation": {
+      "type": "string",
+      "title": "Explanation"
+     },
+     "scores": {
+      "items": {
+       "$ref": "#/components/schemas/ArchetypeScore"
+      },
+      "type": "array",
+      "title": "Scores"
+     },
+     "method": {
+      "type": "string",
+      "title": "Method"
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "label",
+     "confidence",
+     "explanation",
+     "scores",
+     "method"
+    ],
+    "title": "Archetype"
+   },
+   "ArchetypeScore": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score",
+      "description": "0-100"
+     },
+     "evidence": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Evidence"
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "label",
+     "score",
+     "evidence"
+    ],
+    "title": "ArchetypeScore"
+   },
+   "BanUsage": {
+    "properties": {
+     "champion_id": {
+      "type": "string",
+      "title": "Champion Id"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count"
+     },
+     "rate": {
+      "type": "number",
+      "title": "Rate"
+     }
+    },
+    "type": "object",
+    "required": [
+     "champion_id",
+     "count",
+     "rate"
+    ],
+    "title": "BanUsage"
+   },
+   "Body_import_file_api_v1_imports_file_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "format": "binary",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 160
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_import_file_api_v1_imports_file_post"
+   },
+   "Champion": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "key": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Key"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "image_url": {
+      "type": "string",
+      "title": "Image Url"
+     },
+     "splash_url": {
+      "type": "string",
+      "title": "Splash Url"
+     },
+     "curated": {
+      "type": "boolean",
+      "title": "Curated"
+     },
+     "roles": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/Role"
+      },
+      "type": "object",
+      "title": "Roles"
+     },
+     "primary_role": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Role"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "secondary_roles": {
+      "items": {
+       "$ref": "#/components/schemas/Role"
+      },
+      "type": "array",
+      "title": "Secondary Roles"
+     },
+     "damage_type": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DamageType"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "playstyles": {
+      "items": {
+       "$ref": "#/components/schemas/Playstyle"
+      },
+      "type": "array",
+      "title": "Playstyles"
+     },
+     "difficulty": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Difficulty",
+      "description": "Curated 1-3"
+     },
+     "ratings": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Ratings"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "synergies": {
+      "items": {
+       "$ref": "#/components/schemas/Relation"
+      },
+      "type": "array",
+      "title": "Synergies"
+     },
+     "counters": {
+      "items": {
+       "$ref": "#/components/schemas/Relation"
+      },
+      "type": "array",
+      "title": "Counters"
+     },
+     "strong_against": {
+      "items": {
+       "$ref": "#/components/schemas/Relation"
+      },
+      "type": "array",
+      "title": "Strong Against"
+     },
+     "riot": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RiotData"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "image_url",
+     "splash_url",
+     "curated",
+     "roles",
+     "primary_role",
+     "secondary_roles",
+     "damage_type",
+     "playstyles",
+     "ratings",
+     "synergies",
+     "counters",
+     "strong_against"
+    ],
+    "title": "Champion"
+   },
+   "ChampionCatalogue": {
+    "properties": {
+     "champions": {
+      "items": {
+       "$ref": "#/components/schemas/Champion"
+      },
+      "type": "array",
+      "title": "Champions"
+     },
+     "ddragon_version": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ddragon Version"
+     },
+     "synced_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Synced At"
+     },
+     "uncurated": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Uncurated"
+     },
+     "curated_note": {
+      "type": "string",
+      "title": "Curated Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "champions",
+     "ddragon_version",
+     "synced_at",
+     "uncurated",
+     "curated_note"
+    ],
+    "title": "ChampionCatalogue"
+   },
+   "ChampionUsage": {
+    "properties": {
+     "champion_id": {
+      "type": "string",
+      "title": "Champion Id"
+     },
+     "picks": {
+      "type": "integer",
+      "title": "Picks"
+     },
+     "pick_rate": {
+      "$ref": "#/components/schemas/Stat"
+     },
+     "wins": {
+      "type": "integer",
+      "title": "Wins"
+     },
+     "win_rate": {
+      "$ref": "#/components/schemas/Stat"
+     },
+     "roles": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/Role"
+      },
+      "type": "object",
+      "title": "Roles"
+     },
+     "players": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Players"
+     },
+     "bans_against": {
+      "type": "integer",
+      "title": "Bans Against"
+     },
+     "small_sample": {
+      "type": "boolean",
+      "title": "Small Sample"
+     }
+    },
+    "type": "object",
+    "required": [
+     "champion_id",
+     "picks",
+     "pick_rate",
+     "wins",
+     "win_rate",
+     "roles",
+     "players",
+     "bans_against",
+     "small_sample"
+    ],
+    "title": "ChampionUsage"
+   },
+   "CloneRequest": {
+    "properties": {
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "keep_games": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Keep Games",
+      "description": "Copy only the first N games; null = all"
+     }
+    },
+    "type": "object",
+    "title": "CloneRequest"
+   },
+   "ClusterPoint": {
+    "properties": {
+     "team_id": {
+      "type": "string",
+      "title": "Team Id"
+     },
+     "team_name": {
+      "type": "string",
+      "title": "Team Name"
+     },
+     "x": {
+      "type": "number",
+      "title": "X"
+     },
+     "y": {
+      "type": "number",
+      "title": "Y"
+     },
+     "cluster": {
+      "type": "integer",
+      "title": "Cluster"
+     }
+    },
+    "type": "object",
+    "required": [
+     "team_id",
+     "team_name",
+     "x",
+     "y",
+     "cluster"
+    ],
+    "title": "ClusterPoint"
+   },
+   "ClusterResult": {
+    "properties": {
+     "available": {
+      "type": "boolean",
+      "title": "Available"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "points": {
+      "items": {
+       "$ref": "#/components/schemas/ClusterPoint"
+      },
+      "type": "array",
+      "title": "Points"
+     },
+     "features": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Features"
+     },
+     "method": {
+      "type": "string",
+      "title": "Method"
+     }
+    },
+    "type": "object",
+    "required": [
+     "available",
+     "reason",
+     "points",
+     "features",
+     "method"
+    ],
+    "title": "ClusterResult"
+   },
+   "CompEvaluation": {
+    "properties": {
+     "side": {
+      "$ref": "#/components/schemas/Side"
+     },
+     "champion_count": {
+      "type": "integer",
+      "title": "Champion Count"
+     },
+     "total": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total",
+      "description": "0-100 composition score, null when no champion is picked"
+     },
+     "components": {
+      "items": {
+       "$ref": "#/components/schemas/Component"
+      },
+      "type": "array",
+      "title": "Components"
+     },
+     "synergies": {
+      "items": {
+       "$ref": "#/components/schemas/PairSynergy"
+      },
+      "type": "array",
+      "title": "Synergies"
+     },
+     "findings": {
+      "items": {
+       "$ref": "#/components/schemas/Finding"
+      },
+      "type": "array",
+      "title": "Findings"
+     },
+     "identity": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Identity"
+     },
+     "damage": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Damage"
+     },
+     "power_curve": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Power Curve"
+     },
+     "uncurated": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Uncurated"
+     }
+    },
+    "type": "object",
+    "required": [
+     "side",
+     "champion_count",
+     "total",
+     "components",
+     "synergies",
+     "findings",
+     "identity",
+     "damage",
+     "power_curve",
+     "uncurated"
+    ],
+    "title": "CompEvaluation"
+   },
+   "CompPattern": {
+    "properties": {
+     "champion_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Champion Ids"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count"
+     },
+     "wins": {
+      "type": "integer",
+      "title": "Wins"
+     }
+    },
+    "type": "object",
+    "required": [
+     "champion_ids",
+     "count",
+     "wins"
+    ],
+    "title": "CompPattern"
+   },
+   "Component": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score",
+      "description": "0-100"
+     },
+     "weight": {
+      "type": "number",
+      "title": "Weight",
+      "description": "Share of the total, 0-1"
+     },
+     "explanation": {
+      "type": "string",
+      "title": "Explanation"
+     },
+     "contributors": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Contributors",
+      "description": "champion ids that drive the score"
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "label",
+     "score",
+     "weight",
+     "explanation"
+    ],
+    "title": "Component"
+   },
+   "DamageType": {
+    "type": "string",
+    "enum": [
+     "PHYSICAL",
+     "MAGIC",
+     "MIXED"
+    ],
+    "title": "DamageType"
+   },
+   "DatasetInfo": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     },
+     "is_sample": {
+      "type": "boolean",
+      "title": "Is Sample"
+     },
+     "matches": {
+      "type": "integer",
+      "title": "Matches"
+     },
+     "imported_at": {
+      "type": "string",
+      "title": "Imported At"
+     },
+     "note": {
+      "type": "string",
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "source",
+     "is_sample",
+     "matches",
+     "imported_at",
+     "note"
+    ],
+    "title": "DatasetInfo"
+   },
+   "DraftAction": {
+    "properties": {
+     "step": {
+      "type": "integer",
+      "title": "Step"
+     },
+     "type": {
+      "$ref": "#/components/schemas/ActionType"
+     },
+     "side": {
+      "$ref": "#/components/schemas/Side"
+     },
+     "champion_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Champion Id",
+      "description": "null = skipped ban"
+     }
+    },
+    "type": "object",
+    "required": [
+     "step",
+     "type",
+     "side",
+     "champion_id"
+    ],
+    "title": "DraftAction"
+   },
+   "DraftEvaluation": {
+    "properties": {
+     "blue": {
+      "$ref": "#/components/schemas/CompEvaluation"
+     },
+     "red": {
+      "$ref": "#/components/schemas/CompEvaluation"
+     },
+     "matchups": {
+      "items": {
+       "$ref": "#/components/schemas/LaneMatchup"
+      },
+      "type": "array",
+      "title": "Matchups"
+     },
+     "disclaimer": {
+      "type": "string",
+      "title": "Disclaimer"
+     }
+    },
+    "type": "object",
+    "required": [
+     "blue",
+     "red",
+     "matchups",
+     "disclaimer"
+    ],
+    "title": "DraftEvaluation"
+   },
+   "DraftStep": {
+    "properties": {
+     "index": {
+      "type": "integer",
+      "title": "Index"
+     },
+     "phase": {
+      "$ref": "#/components/schemas/Phase"
+     },
+     "type": {
+      "$ref": "#/components/schemas/ActionType"
+     },
+     "side": {
+      "$ref": "#/components/schemas/Side"
+     },
+     "slot": {
+      "type": "integer",
+      "title": "Slot",
+      "description": "0-based ban or pick slot of that side"
+     }
+    },
+    "type": "object",
+    "required": [
+     "index",
+     "phase",
+     "type",
+     "side",
+     "slot"
+    ],
+    "title": "DraftStep"
+   },
+   "EvaluateRequest": {
+    "properties": {
+     "blue": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/Role"
+      },
+      "type": "object",
+      "title": "Blue"
+     },
+     "red": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/Role"
+      },
+      "type": "object",
+      "title": "Red"
+     }
+    },
+    "type": "object",
+    "title": "EvaluateRequest"
+   },
+   "Finding": {
+    "properties": {
+     "severity": {
+      "type": "string",
+      "title": "Severity",
+      "description": "good | warning | critical"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     }
+    },
+    "type": "object",
+    "required": [
+     "severity",
+     "text"
+    ],
+    "title": "Finding"
+   },
+   "GamePatch": {
+    "properties": {
+     "blue_team": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TeamKey"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "first_pick": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Side"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "winner": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TeamKey"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "clear_winner": {
+      "type": "boolean",
+      "title": "Clear Winner",
+      "default": false
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 5000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     }
+    },
+    "type": "object",
+    "title": "GamePatch"
+   },
+   "GameState": {
+    "properties": {
+     "number": {
+      "type": "integer",
+      "title": "Number"
+     },
+     "blue_team": {
+      "$ref": "#/components/schemas/TeamKey"
+     },
+     "first_pick": {
+      "$ref": "#/components/schemas/Side",
+      "description": "2026 First Selection: pick order is independent of side"
+     },
+     "blue": {
+      "$ref": "#/components/schemas/TeamDraft"
+     },
+     "red": {
+      "$ref": "#/components/schemas/TeamDraft"
+     },
+     "actions": {
+      "items": {
+       "$ref": "#/components/schemas/DraftAction"
+      },
+      "type": "array",
+      "title": "Actions"
+     },
+     "sequence": {
+      "items": {
+       "$ref": "#/components/schemas/DraftStep"
+      },
+      "type": "array",
+      "title": "Sequence"
+     },
+     "current_step": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DraftStep"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "phase": {
+      "$ref": "#/components/schemas/Phase"
+     },
+     "can_undo": {
+      "type": "boolean",
+      "title": "Can Undo"
+     },
+     "can_redo": {
+      "type": "boolean",
+      "title": "Can Redo"
+     },
+     "editable": {
+      "type": "boolean",
+      "title": "Editable"
+     },
+     "locked_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Locked Reason"
+     },
+     "winner": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TeamKey"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "notes": {
+      "type": "string",
+      "title": "Notes"
+     },
+     "unavailable": {
+      "items": {
+       "$ref": "#/components/schemas/Unavailable"
+      },
+      "type": "array",
+      "title": "Unavailable"
+     }
+    },
+    "type": "object",
+    "required": [
+     "number",
+     "blue_team",
+     "first_pick",
+     "blue",
+     "red",
+     "actions",
+     "sequence",
+     "current_step",
+     "phase",
+     "can_undo",
+     "can_redo",
+     "editable",
+     "locked_reason",
+     "winner",
+     "notes",
+     "unavailable"
+    ],
+    "title": "GameState"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "ImportResult": {
+    "properties": {
+     "dataset_id": {
+      "type": "string",
+      "title": "Dataset Id"
+     },
+     "dataset_name": {
+      "type": "string",
+      "title": "Dataset Name"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     },
+     "is_sample": {
+      "type": "boolean",
+      "title": "Is Sample"
+     },
+     "imported": {
+      "type": "integer",
+      "title": "Imported"
+     },
+     "duplicates": {
+      "type": "integer",
+      "title": "Duplicates"
+     },
+     "rejected": {
+      "type": "integer",
+      "title": "Rejected"
+     },
+     "issues": {
+      "items": {
+       "$ref": "#/components/schemas/RowIssue"
+      },
+      "type": "array",
+      "title": "Issues"
+     }
+    },
+    "type": "object",
+    "required": [
+     "dataset_id",
+     "dataset_name",
+     "source",
+     "is_sample",
+     "imported",
+     "duplicates",
+     "rejected",
+     "issues"
+    ],
+    "title": "ImportResult"
+   },
+   "LaneMatchup": {
+    "properties": {
+     "role": {
+      "$ref": "#/components/schemas/Role"
+     },
+     "blue": {
+      "type": "string",
+      "title": "Blue"
+     },
+     "red": {
+      "type": "string",
+      "title": "Red"
+     },
+     "advantage": {
+      "type": "number",
+      "title": "Advantage",
+      "description": "-3 (red) to +3 (blue)"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "role",
+     "blue",
+     "red",
+     "advantage",
+     "reason"
+    ],
+    "title": "LaneMatchup"
+   },
+   "LockReason": {
+    "type": "string",
+    "enum": [
+     "BANNED",
+     "PICKED",
+     "FEARLESS_PICK",
+     "FEARLESS_BAN"
+    ],
+    "title": "LockReason"
+   },
+   "LockScope": {
+    "type": "string",
+    "enum": [
+     "NONE",
+     "BOTH_TEAMS",
+     "PICKING_TEAM"
+    ],
+    "title": "LockScope"
+   },
+   "MatchRecord": {
+    "properties": {
+     "external_id": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "External Id"
+     },
+     "date": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Date"
+     },
+     "league": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "League"
+     },
+     "patch": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Patch"
+     },
+     "game_in_series": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Game In Series"
+     },
+     "duration_seconds": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration Seconds"
+     },
+     "teams": {
+      "items": {
+       "$ref": "#/components/schemas/TeamRecord"
+      },
+      "type": "array",
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Teams"
+     }
+    },
+    "type": "object",
+    "required": [
+     "external_id",
+     "teams"
+    ],
+    "title": "MatchRecord"
+   },
+   "MatchSummary": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "date": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Date"
+     },
+     "league": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "League"
+     },
+     "patch": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Patch"
+     },
+     "side": {
+      "type": "string",
+      "title": "Side"
+     },
+     "opponent": {
+      "type": "string",
+      "title": "Opponent"
+     },
+     "win": {
+      "type": "boolean",
+      "title": "Win"
+     },
+     "duration_seconds": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration Seconds"
+     },
+     "gold_diff_15": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gold Diff 15"
+     },
+     "picks": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/Role"
+      },
+      "type": "object",
+      "title": "Picks"
+     },
+     "bans": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Bans"
+     },
+     "is_sample": {
+      "type": "boolean",
+      "title": "Is Sample"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "date",
+     "league",
+     "patch",
+     "side",
+     "opponent",
+     "win",
+     "duration_seconds",
+     "gold_diff_15",
+     "picks",
+     "bans",
+     "is_sample"
+    ],
+    "title": "MatchSummary"
+   },
+   "ObjectiveCounts": {
+    "properties": {
+     "dragons": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dragons"
+     },
+     "barons": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Barons"
+     },
+     "heralds": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Heralds"
+     },
+     "void_grubs": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Void Grubs"
+     },
+     "towers": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Towers"
+     }
+    },
+    "type": "object",
+    "title": "ObjectiveCounts",
+    "description": "None = the source does not say. 0 = the source says zero. Never convert one into the other."
+   },
+   "PairSynergy": {
+    "properties": {
+     "a": {
+      "type": "string",
+      "title": "A"
+     },
+     "b": {
+      "type": "string",
+      "title": "B"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     },
+     "curated": {
+      "type": "boolean",
+      "title": "Curated"
+     }
+    },
+    "type": "object",
+    "required": [
+     "a",
+     "b",
+     "score",
+     "reason",
+     "curated"
+    ],
+    "title": "PairSynergy"
+   },
+   "Phase": {
+    "type": "string",
+    "enum": [
+     "BAN_1",
+     "PICK_1",
+     "BAN_2",
+     "PICK_2",
+     "COMPLETE"
+    ],
+    "title": "Phase"
+   },
+   "PickRecord": {
+    "properties": {
+     "champion_id": {
+      "type": "string",
+      "title": "Champion Id"
+     },
+     "role": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Role"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "player": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Player"
+     },
+     "kills": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kills"
+     },
+     "deaths": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deaths"
+     },
+     "assists": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Assists"
+     },
+     "pick_order": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 5.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pick Order"
+     }
+    },
+    "type": "object",
+    "required": [
+     "champion_id"
+    ],
+    "title": "PickRecord"
+   },
+   "Playstyle": {
+    "type": "string",
+    "enum": [
+     "ENGAGE",
+     "PICK",
+     "DIVE",
+     "POKE",
+     "SIEGE",
+     "PROTECT",
+     "FRONT_TO_BACK",
+     "SPLIT_PUSH",
+     "SCALING",
+     "SKIRMISH",
+     "ASSASSIN",
+     "WOMBO"
+    ],
+    "title": "Playstyle"
+   },
+   "PoolChampion": {
+    "properties": {
+     "champion_id": {
+      "type": "string",
+      "title": "Champion Id"
+     },
+     "picks": {
+      "type": "integer",
+      "title": "Picks"
+     },
+     "wins": {
+      "type": "integer",
+      "title": "Wins"
+     },
+     "available": {
+      "type": "boolean",
+      "title": "Available"
+     }
+    },
+    "type": "object",
+    "required": [
+     "champion_id",
+     "picks",
+     "wins",
+     "available"
+    ],
+    "title": "PoolChampion"
+   },
+   "PoolOutlook": {
+    "properties": {
+     "game_number": {
+      "type": "integer",
+      "title": "Game Number"
+     },
+     "locked_total": {
+      "type": "integer",
+      "title": "Locked Total"
+     },
+     "blue": {
+      "items": {
+       "$ref": "#/components/schemas/RolePool"
+      },
+      "type": "array",
+      "title": "Blue"
+     },
+     "red": {
+      "items": {
+       "$ref": "#/components/schemas/RolePool"
+      },
+      "type": "array",
+      "title": "Red"
+     },
+     "insights": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Insights"
+     }
+    },
+    "type": "object",
+    "required": [
+     "game_number",
+     "locked_total",
+     "blue",
+     "red",
+     "insights"
+    ],
+    "title": "PoolOutlook",
+    "description": "How the Fearless pool has shrunk, per side and role."
+   },
+   "PriorityTarget": {
+    "properties": {
+     "champion_id": {
+      "type": "string",
+      "title": "Champion Id"
+     },
+     "role": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Role"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     }
+    },
+    "type": "object",
+    "required": [
+     "champion_id",
+     "role",
+     "reason",
+     "score"
+    ],
+    "title": "PriorityTarget"
+   },
+   "Ratings": {
+    "properties": {
+     "early": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Early"
+     },
+     "mid": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Mid"
+     },
+     "late": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Late"
+     },
+     "cc": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Cc"
+     },
+     "mobility": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Mobility"
+     },
+     "engage": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Engage"
+     },
+     "disengage": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Disengage"
+     },
+     "frontline": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Frontline"
+     },
+     "teamfight": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Teamfight"
+     },
+     "splitpush": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Splitpush"
+     },
+     "objective": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Objective"
+     }
+    },
+    "type": "object",
+    "required": [
+     "early",
+     "mid",
+     "late",
+     "cc",
+     "mobility",
+     "engage",
+     "disengage",
+     "frontline",
+     "teamfight",
+     "splitpush",
+     "objective"
+    ],
+    "title": "Ratings",
+    "description": "Curated 0-5 coaching ratings. Judgement, not measured statistics."
+   },
+   "Recommendation": {
+    "properties": {
+     "champion_id": {
+      "type": "string",
+      "title": "Champion Id"
+     },
+     "role": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Role"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     },
+     "parts": {
+      "items": {
+       "$ref": "#/components/schemas/ScorePart"
+      },
+      "type": "array",
+      "title": "Parts"
+     },
+     "reasons": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Reasons"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings"
+     },
+     "composition_before": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Composition Before"
+     },
+     "composition_after": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Composition After"
+     },
+     "opponent_note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Opponent Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "champion_id",
+     "role",
+     "score",
+     "parts",
+     "reasons",
+     "warnings",
+     "composition_before",
+     "composition_after"
+    ],
+    "title": "Recommendation"
+   },
+   "RecommendationSet": {
+    "properties": {
+     "side": {
+      "$ref": "#/components/schemas/Side"
+     },
+     "action": {
+      "type": "string",
+      "title": "Action"
+     },
+     "open_roles": {
+      "items": {
+       "$ref": "#/components/schemas/Role"
+      },
+      "type": "array",
+      "title": "Open Roles"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/Recommendation"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "opponent_used": {
+      "type": "boolean",
+      "title": "Opponent Used"
+     },
+     "opponent_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Opponent Name"
+     },
+     "opponent_is_sample": {
+      "type": "boolean",
+      "title": "Opponent Is Sample"
+     },
+     "method": {
+      "type": "string",
+      "title": "Method"
+     }
+    },
+    "type": "object",
+    "required": [
+     "side",
+     "action",
+     "open_roles",
+     "items",
+     "opponent_used",
+     "opponent_name",
+     "opponent_is_sample",
+     "method"
+    ],
+    "title": "RecommendationSet"
+   },
+   "Relation": {
+    "properties": {
+     "champion_id": {
+      "type": "string",
+      "title": "Champion Id"
+     },
+     "strength": {
+      "type": "integer",
+      "maximum": 3.0,
+      "minimum": 1.0,
+      "title": "Strength"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "champion_id",
+     "strength",
+     "reason"
+    ],
+    "title": "Relation"
+   },
+   "ReportSection": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "statements": {
+      "items": {
+       "$ref": "#/components/schemas/Statement"
+      },
+      "type": "array",
+      "title": "Statements"
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "title",
+     "statements"
+    ],
+    "title": "ReportSection"
+   },
+   "ReportSummary": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "team_id": {
+      "type": "string",
+      "title": "Team Id"
+     },
+     "team_name": {
+      "type": "string",
+      "title": "Team Name"
+     },
+     "is_sample": {
+      "type": "boolean",
+      "title": "Is Sample"
+     },
+     "games_analysed": {
+      "type": "integer",
+      "title": "Games Analysed"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "headline": {
+      "type": "string",
+      "title": "Headline"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "team_id",
+     "team_name",
+     "is_sample",
+     "games_analysed",
+     "created_at",
+     "headline"
+    ],
+    "title": "ReportSummary"
+   },
+   "RiotData": {
+    "properties": {
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "tags": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Tags"
+     },
+     "partype": {
+      "type": "string",
+      "title": "Partype"
+     },
+     "info": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Info"
+     },
+     "stats": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Stats"
+     },
+     "blurb": {
+      "type": "string",
+      "title": "Blurb",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "version",
+     "title",
+     "tags",
+     "partype",
+     "info",
+     "stats"
+    ],
+    "title": "RiotData",
+    "description": "Fields copied verbatim from Data Dragon. None until a sync has run."
+   },
+   "RiotImportRequest": {
+    "properties": {
+     "game_name": {
+      "type": "string",
+      "title": "Game Name"
+     },
+     "tag_line": {
+      "type": "string",
+      "title": "Tag Line"
+     },
+     "region": {
+      "type": "string",
+      "title": "Region",
+      "default": "europe"
+     },
+     "count": {
+      "type": "integer",
+      "maximum": 20.0,
+      "minimum": 1.0,
+      "title": "Count",
+      "default": 10
+     }
+    },
+    "type": "object",
+    "required": [
+     "game_name",
+     "tag_line"
+    ],
+    "title": "RiotImportRequest"
+   },
+   "Role": {
+    "type": "string",
+    "enum": [
+     "TOP",
+     "JUNGLE",
+     "MID",
+     "ADC",
+     "SUPPORT"
+    ],
+    "title": "Role"
+   },
+   "RolePool": {
+    "properties": {
+     "role": {
+      "$ref": "#/components/schemas/Role"
+     },
+     "viable_left": {
+      "type": "integer",
+      "title": "Viable Left",
+      "description": "champions rated 0.5+ in this role that are still open to this side"
+     },
+     "viable_total": {
+      "type": "integer",
+      "title": "Viable Total"
+     },
+     "known": {
+      "items": {
+       "$ref": "#/components/schemas/PoolChampion"
+      },
+      "type": "array",
+      "title": "Known",
+      "description": "champions the scouted team has played in this role"
+     },
+     "known_left": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Known Left",
+      "description": "null when the team is not scouted"
+     },
+     "pressure": {
+      "type": "string",
+      "title": "Pressure",
+      "description": "low | medium | high | unknown: how close the team is to leaving its known pool"
+     }
+    },
+    "type": "object",
+    "required": [
+     "role",
+     "viable_left",
+     "viable_total",
+     "known",
+     "known_left",
+     "pressure"
+    ],
+    "title": "RolePool"
+   },
+   "RolesRequest": {
+    "properties": {
+     "side": {
+      "$ref": "#/components/schemas/Side"
+     },
+     "roles": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "propertyNames": {
+         "$ref": "#/components/schemas/Role"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Roles",
+      "description": "null = back to automatic assignment"
+     }
+    },
+    "type": "object",
+    "required": [
+     "side",
+     "roles"
+    ],
+    "title": "RolesRequest"
+   },
+   "RowIssue": {
+    "properties": {
+     "ref": {
+      "type": "string",
+      "title": "Ref"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ref",
+     "message"
+    ],
+    "title": "RowIssue"
+   },
+   "RulePreset": {
+    "type": "string",
+    "enum": [
+     "STANDARD",
+     "FULL_FEARLESS",
+     "SOFT_FEARLESS",
+     "CUSTOM"
+    ],
+    "title": "RulePreset"
+   },
+   "RuleSet": {
+    "properties": {
+     "preset": {
+      "$ref": "#/components/schemas/RulePreset",
+      "default": "FULL_FEARLESS"
+     },
+     "lock_scope": {
+      "$ref": "#/components/schemas/LockScope",
+      "default": "BOTH_TEAMS"
+     },
+     "bans_carry_over": {
+      "type": "boolean",
+      "title": "Bans Carry Over",
+      "description": "Bans of earlier games also lock the champion for both teams",
+      "default": false
+     },
+     "reset_before_games": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Reset Before Games",
+      "description": "Locks are wiped before these game numbers"
+     },
+     "bans_per_team": {
+      "type": "integer",
+      "title": "Bans Per Team",
+      "description": "0, 3 or 5",
+      "default": 5
+     },
+     "allow_skipped_bans": {
+      "type": "boolean",
+      "title": "Allow Skipped Bans",
+      "default": true
+     }
+    },
+    "type": "object",
+    "title": "RuleSet"
+   },
+   "SavedUpdate": {
+    "properties": {
+     "saved": {
+      "type": "boolean",
+      "title": "Saved"
+     }
+    },
+    "type": "object",
+    "required": [
+     "saved"
+    ],
+    "title": "SavedUpdate"
+   },
+   "ScorePart": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     },
+     "weight": {
+      "type": "number",
+      "title": "Weight"
+     },
+     "informed": {
+      "type": "boolean",
+      "title": "Informed"
+     },
+     "explanation": {
+      "type": "string",
+      "title": "Explanation"
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "label",
+     "score",
+     "weight",
+     "informed",
+     "explanation"
+    ],
+    "title": "ScorePart"
+   },
+   "ScoutingReport": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "team_id": {
+      "type": "string",
+      "title": "Team Id"
+     },
+     "team_name": {
+      "type": "string",
+      "title": "Team Name"
+     },
+     "is_sample": {
+      "type": "boolean",
+      "title": "Is Sample"
+     },
+     "games_analysed": {
+      "type": "integer",
+      "title": "Games Analysed"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "headline": {
+      "type": "string",
+      "title": "Headline"
+     },
+     "sections": {
+      "items": {
+       "$ref": "#/components/schemas/ReportSection"
+      },
+      "type": "array",
+      "title": "Sections"
+     },
+     "ban_targets": {
+      "items": {
+       "$ref": "#/components/schemas/PriorityTarget"
+      },
+      "type": "array",
+      "title": "Ban Targets"
+     },
+     "narrative": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Narrative",
+      "description": "LLM wording of the statements above, or null"
+     },
+     "narrative_source": {
+      "type": "string",
+      "title": "Narrative Source"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "team_id",
+     "team_name",
+     "is_sample",
+     "games_analysed",
+     "created_at",
+     "headline",
+     "sections",
+     "ban_targets",
+     "narrative_source",
+     "warnings"
+    ],
+    "title": "ScoutingReport"
+   },
+   "SeriesCreate": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 120,
+      "title": "Name",
+      "default": "Untitled series"
+     },
+     "best_of": {
+      "type": "integer",
+      "title": "Best Of",
+      "default": 5
+     },
+     "rules": {
+      "$ref": "#/components/schemas/RuleSet"
+     },
+     "our_name": {
+      "type": "string",
+      "maxLength": 60,
+      "title": "Our Name",
+      "default": "Our team"
+     },
+     "opponent_name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 60
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Opponent Name"
+     },
+     "opponent_team_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Opponent Team Id"
+     },
+     "our_side": {
+      "$ref": "#/components/schemas/Side",
+      "default": "BLUE"
+     },
+     "first_pick": {
+      "$ref": "#/components/schemas/Side",
+      "default": "BLUE"
+     },
+     "scheduled_for": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scheduled For"
+     }
+    },
+    "type": "object",
+    "title": "SeriesCreate"
+   },
+   "SeriesPatch": {
+    "properties": {
+     "name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "our_name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 60
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Our Name"
+     },
+     "opponent_name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 60
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Opponent Name"
+     },
+     "opponent_team_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Opponent Team Id"
+     },
+     "scheduled_for": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scheduled For"
+     }
+    },
+    "type": "object",
+    "title": "SeriesPatch"
+   },
+   "SeriesState": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "best_of": {
+      "type": "integer",
+      "title": "Best Of"
+     },
+     "rules": {
+      "$ref": "#/components/schemas/RuleSet"
+     },
+     "our_name": {
+      "type": "string",
+      "title": "Our Name"
+     },
+     "opponent_name": {
+      "type": "string",
+      "title": "Opponent Name"
+     },
+     "opponent_team_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Opponent Team Id"
+     },
+     "scheduled_for": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scheduled For"
+     },
+     "current_game": {
+      "type": "integer",
+      "title": "Current Game"
+     },
+     "games_started": {
+      "type": "integer",
+      "title": "Games Started"
+     },
+     "score": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/TeamKey"
+      },
+      "type": "object",
+      "title": "Score"
+     },
+     "finished": {
+      "type": "boolean",
+      "title": "Finished"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "title": "Updated At"
+     },
+     "games": {
+      "items": {
+       "$ref": "#/components/schemas/GameState"
+      },
+      "type": "array",
+      "title": "Games"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "best_of",
+     "rules",
+     "our_name",
+     "opponent_name",
+     "opponent_team_id",
+     "scheduled_for",
+     "current_game",
+     "games_started",
+     "score",
+     "finished",
+     "created_at",
+     "updated_at",
+     "games"
+    ],
+    "title": "SeriesState"
+   },
+   "SeriesSummary": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "best_of": {
+      "type": "integer",
+      "title": "Best Of"
+     },
+     "rules": {
+      "$ref": "#/components/schemas/RuleSet"
+     },
+     "our_name": {
+      "type": "string",
+      "title": "Our Name"
+     },
+     "opponent_name": {
+      "type": "string",
+      "title": "Opponent Name"
+     },
+     "opponent_team_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Opponent Team Id"
+     },
+     "scheduled_for": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scheduled For"
+     },
+     "current_game": {
+      "type": "integer",
+      "title": "Current Game"
+     },
+     "games_started": {
+      "type": "integer",
+      "title": "Games Started"
+     },
+     "score": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/TeamKey"
+      },
+      "type": "object",
+      "title": "Score"
+     },
+     "finished": {
+      "type": "boolean",
+      "title": "Finished"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "title": "Updated At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "best_of",
+     "rules",
+     "our_name",
+     "opponent_name",
+     "opponent_team_id",
+     "scheduled_for",
+     "current_game",
+     "games_started",
+     "score",
+     "finished",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "SeriesSummary"
+   },
+   "Side": {
+    "type": "string",
+    "enum": [
+     "BLUE",
+     "RED"
+    ],
+    "title": "Side"
+   },
+   "SourceInfo": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status",
+      "description": "ready | needs_key | not_available"
+     },
+     "detail": {
+      "type": "string",
+      "title": "Detail"
+     },
+     "accepts": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Accepts",
+      "description": "file extensions for upload sources"
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "name",
+     "status",
+     "detail"
+    ],
+    "title": "SourceInfo"
+   },
+   "Stat": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     },
+     "unit": {
+      "type": "string",
+      "title": "Unit",
+      "description": "rate | gold | seconds | count | per_game"
+     },
+     "n": {
+      "type": "integer",
+      "title": "N",
+      "description": "games that carry this information"
+     },
+     "games": {
+      "type": "integer",
+      "title": "Games",
+      "description": "games analysed in total"
+     },
+     "ci_low": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ci Low"
+     },
+     "ci_high": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ci High"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "label",
+     "value",
+     "unit",
+     "n",
+     "games"
+    ],
+    "title": "Stat",
+    "description": "A statistic that knows its own sample. value None means unavailable, and that is not zero."
+   },
+   "Statement": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "title": "Kind",
+      "description": "observation | hypothesis | recommendation"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "evidence": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Evidence",
+      "description": "stat keys or champion ids that back the statement"
+     },
+     "n": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "N"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "text",
+     "evidence"
+    ],
+    "title": "Statement"
+   },
+   "TeamDraft": {
+    "properties": {
+     "side": {
+      "$ref": "#/components/schemas/Side"
+     },
+     "team": {
+      "$ref": "#/components/schemas/TeamKey"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "bans": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Bans"
+     },
+     "picks": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Picks"
+     },
+     "roles": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/Role"
+      },
+      "type": "object",
+      "title": "Roles"
+     },
+     "roles_manual": {
+      "type": "boolean",
+      "title": "Roles Manual"
+     }
+    },
+    "type": "object",
+    "required": [
+     "side",
+     "team",
+     "name",
+     "bans",
+     "picks",
+     "roles",
+     "roles_manual"
+    ],
+    "title": "TeamDraft"
+   },
+   "TeamKey": {
+    "type": "string",
+    "enum": [
+     "US",
+     "THEM"
+    ],
+    "title": "TeamKey",
+    "description": "Identity of a team across a series; sides may swap from game to game."
+   },
+   "TeamProfile": {
+    "properties": {
+     "team": {
+      "$ref": "#/components/schemas/TeamSummary"
+     },
+     "stats": {
+      "items": {
+       "$ref": "#/components/schemas/Stat"
+      },
+      "type": "array",
+      "title": "Stats"
+     },
+     "by_side": {
+      "additionalProperties": {
+       "items": {
+        "$ref": "#/components/schemas/Stat"
+       },
+       "type": "array"
+      },
+      "type": "object",
+      "title": "By Side",
+      "description": "BLUE / RED: win rate and gold difference"
+     },
+     "champions": {
+      "items": {
+       "$ref": "#/components/schemas/ChampionUsage"
+      },
+      "type": "array",
+      "title": "Champions"
+     },
+     "bans_by": {
+      "items": {
+       "$ref": "#/components/schemas/BanUsage"
+      },
+      "type": "array",
+      "title": "Bans By"
+     },
+     "role_flex": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Role Flex"
+     },
+     "preferred_pairs": {
+      "items": {
+       "$ref": "#/components/schemas/CompPattern"
+      },
+      "type": "array",
+      "title": "Preferred Pairs"
+     },
+     "archetype": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Archetype"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "recent": {
+      "items": {
+       "$ref": "#/components/schemas/MatchSummary"
+      },
+      "type": "array",
+      "title": "Recent"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings"
+     }
+    },
+    "type": "object",
+    "required": [
+     "team",
+     "stats",
+     "by_side",
+     "champions",
+     "bans_by",
+     "role_flex",
+     "preferred_pairs",
+     "archetype",
+     "recent",
+     "warnings"
+    ],
+    "title": "TeamProfile"
+   },
+   "TeamRecord": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "side": {
+      "$ref": "#/components/schemas/Side"
+     },
+     "win": {
+      "type": "boolean",
+      "title": "Win"
+     },
+     "picks": {
+      "items": {
+       "$ref": "#/components/schemas/PickRecord"
+      },
+      "type": "array",
+      "maxItems": 5,
+      "minItems": 1,
+      "title": "Picks"
+     },
+     "bans": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "maxItems": 5,
+      "title": "Bans"
+     },
+     "first_pick": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "First Pick"
+     },
+     "first_blood": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "First Blood"
+     },
+     "first_dragon": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "First Dragon"
+     },
+     "first_herald": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "First Herald"
+     },
+     "first_baron": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "First Baron"
+     },
+     "first_tower": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "First Tower"
+     },
+     "gold_diff_15": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gold Diff 15"
+     },
+     "kills": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kills"
+     },
+     "deaths": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deaths"
+     },
+     "kills_15": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kills 15"
+     },
+     "deaths_15": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Deaths 15"
+     },
+     "objectives": {
+      "$ref": "#/components/schemas/ObjectiveCounts"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "side",
+     "win",
+     "picks"
+    ],
+    "title": "TeamRecord"
+   },
+   "TeamSummary": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "is_sample": {
+      "type": "boolean",
+      "title": "Is Sample"
+     },
+     "games": {
+      "type": "integer",
+      "title": "Games"
+     },
+     "wins": {
+      "type": "integer",
+      "title": "Wins"
+     },
+     "last_match": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Match"
+     },
+     "leagues": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Leagues"
+     },
+     "archetype": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Archetype"
+     },
+     "saved": {
+      "type": "boolean",
+      "title": "Saved"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "is_sample",
+     "games",
+     "wins",
+     "last_match",
+     "leagues",
+     "archetype",
+     "saved"
+    ],
+    "title": "TeamSummary"
+   },
+   "Unavailable": {
+    "properties": {
+     "champion_id": {
+      "type": "string",
+      "title": "Champion Id"
+     },
+     "reason": {
+      "$ref": "#/components/schemas/LockReason"
+     },
+     "blocked_sides": {
+      "items": {
+       "$ref": "#/components/schemas/Side"
+      },
+      "type": "array",
+      "title": "Blocked Sides"
+     },
+     "game_number": {
+      "type": "integer",
+      "title": "Game Number"
+     },
+     "by_team": {
+      "$ref": "#/components/schemas/TeamKey"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "champion_id",
+     "reason",
+     "blocked_sides",
+     "game_number",
+     "by_team",
+     "message"
+    ],
+    "title": "Unavailable"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

@@ -1,0 +1,348 @@
+a,b,strength,reason
+Xayah,Rakan,3,Shared recall and longer Rakan dash; his charm sets up Xayah's feather root
+Lucian,Nami,3,Nami E procs on both Lucian passive shots for heavy level 2 burst and slow
+Lucian,Braum,3,Lucian double shots stack Concussive Blows almost instantly
+Lucian,Milio,2,Milio passive and range buff amplify Lucian double-shot burst
+Jinx,Lulu,3,Polymorph and Wild Growth keep an immobile hypercarry alive through dives
+Jinx,Thresh,2,Lantern gives Jinx the escape she lacks; hook roots targets for her traps
+Jinx,Nautilus,2,Chained point-and-click CC makes chompers and Zap easy to land
+Jinx,Leona,2,Leona lockdown starts kills that trigger Jinx's Get Excited resets
+Jinx,Braum,2,Braum wall and passive peel for rocket range from behind him
+Jinx,Milio,2,Milio range buff and cleanse ult let rockets fire from safety
+Jinx,TahmKench,2,Devour rescues a Jinx who has no dash of her own
+Jinx,Janna,2,Tornado and Monsoon push divers off an immobile Jinx
+Jinx,Rell,2,Rell clumps the enemy team for splash rockets
+KogMaw,Lulu,3,"Attack speed, shield and polymorph turn Kog'Maw into a protected turret"
+KogMaw,Milio,3,Extra range stacks with Bio-Arcane Barrage and cleanse covers his immobility
+KogMaw,Braum,2,Fast on-hit attacks stack Braum passive while the shield covers him
+KogMaw,Janna,2,Shield attack damage and Monsoon keep divers off
+KogMaw,TahmKench,2,Devour denies dives on a carry with no mobility
+Kaisa,Nautilus,3,"Nautilus CC adds plasma stacks, enabling instant Killer Instinct follow-up"
+Kaisa,Leona,3,"Each Leona stun adds plasma, so Kai'Sa can burst and ult in"
+Kaisa,Rell,3,Rell multi-target CC applies plasma and opens ult angles
+Kaisa,Alistar,2,Headbutt-Pulverize applies plasma stacks and lets Kai'Sa follow by ult
+Kaisa,Thresh,2,Hook and flay stack plasma for isolated W and ult follow-up
+Kaisa,Rakan,2,Rakan charm and knock-up mark several targets for Killer Instinct
+Kalista,Renata,3,Bailout keeps the aggressive Kalista fighting while Fate's Call resets engage
+Kalista,Thresh,3,"Fate's Call throws Thresh in, and lantern covers Kalista's short range"
+Kalista,Alistar,3,Fate's Call knock-up chains into Pulverize for a guaranteed combo
+Kalista,Nautilus,2,Fate's Call launches Nautilus into range for his root and ult
+Kalista,Rell,2,Fate's Call delivers Rell onto a group for crash down and ult
+Kalista,TahmKench,2,Both hold strong early 2v2s; Tahm soaks poke while Kalista stacks spears
+Kalista,Taric,2,Fate's Call saves or launches Taric while his ult covers all-ins
+Draven,Nautilus,3,Reliable hook lockdown gives Draven free axes and early cash-ins
+Draven,Leona,3,Early all-in pressure with chain stun matches Draven's level 2 damage
+Draven,Thresh,2,Hook and flay keep targets in axe range; lantern brings ganks
+Draven,Renata,2,Bailout enables aggressive all-ins that fund Draven's passive
+Draven,Pyke,2,Two lane bullies; Pyke ult shares extra gold with a snowballing Draven
+Samira,Nautilus,3,Every Nautilus CC lets Samira passive juggle and dash for style stacks
+Samira,Rell,3,Magnet pull groups targets for Inferno Trigger
+Samira,Alistar,3,Pulverize airborne extends with Samira passive and starts her dash resets
+Samira,Leona,2,Leona stuns let Samira extend knock-ups and dive with a tank ahead
+Samira,Rakan,2,Rakan group knock-up sets up Samira dash and ultimate
+Caitlyn,Lux,3,Lux binding guarantees a trap and headshot; both outrange most lanes
+Caitlyn,Morgana,3,"Three-second binding gives free traps, and Black Shield protects siege"
+Caitlyn,Karma,2,Mantra Q and Caitlyn range win lane priority and plates
+Caitlyn,Bard,2,Bard stun or portal picks give time for trap placement
+Caitlyn,Zyra,2,Root chains into traps while both push plates from range
+Caitlyn,Elise,2,Cocoon guarantees a trap under the target during bot ganks
+Varus,Karma,2,Shielded poke lane wins priority for early dragons
+Varus,Ashe,2,Ashe support arrow chains with Varus ult for long-range picks
+Varus,Renata,2,Hostile Takeover adds to Varus root spread; Bailout covers immobility
+Varus,Thresh,2,"Hook and Corruption chain CC, lantern offsets immobility"
+Varus,Poppy,2,Poppy stops dashes onto an immobile Varus and stuns follow his ult
+Varus,Rumble,2,Chain of Corruption holds targets inside The Equalizer
+Varus,TahmKench,2,Devour protects Varus while acquired taste stuns extend his root
+Ashe,Seraphine,2,"Constant slows let Seraphine E root for certain, then arrow chains with Encore"
+Ashe,Braum,2,Ashe slows make Braum stacks unavoidable
+Ashe,Nautilus,2,Arrow stun guarantees hook and point-and-click ult follow-up
+Ashe,TahmKench,2,Volley slows help land tongue lash; Devour covers Ashe
+Ashe,Renata,2,Slows keep enemies inside Hostile Takeover
+Ashe,JarvanIV,2,Arrow from range confirms Cataclysm on a stunned carry
+Ezreal,Karma,2,Safe poke lane; shield speed helps Ezreal kite and trade
+Ezreal,Leona,2,Leona holds targets so Ezreal can land W-Q and follow with E
+Ezreal,Bard,2,Ezreal lanes safely alone while Bard roams
+Ezreal,Yuumi,2,A mobile dash carry keeps attached Yuumi safe while both poke
+Ezreal,Alistar,2,Self-sufficient Ezreal frees Alistar to roam and dive
+Ezreal,Braum,2,Fast spell-weaving helps stack Concussive Blows
+Aphelios,Thresh,2,Lantern moves an immobile Aphelios; hook holds targets for Gravitum
+Aphelios,Lulu,2,"Shield, haste and Wild Growth cover Aphelios while he reaches three items"
+Aphelios,Milio,2,Range and cleanse ult keep Aphelios hitting in teamfights
+Aphelios,Rell,2,Rell clump sets up a wide Moonlight Vigil
+Aphelios,Nautilus,2,Chain CC gives time to land Moonlight Vigil
+Zeri,Lulu,3,"Attack speed, shield and size growth keep Zeri kiting through a fight"
+Zeri,Yuumi,3,A fast hypercarry kites with constant heals and movement speed
+Zeri,Milio,2,Shield speed and range buffs extend Zeri's short attack range
+Twitch,Lulu,3,Whimsy and Wild Growth power up Spray and Pray from stealth
+Twitch,Yuumi,2,Yuumi rides into stealth angles and heals through the burst window
+Twitch,Rakan,2,Rakan engage distracts the team while Twitch flanks from stealth
+Twitch,Milio,2,Extra range stacks with Spray and Pray for full-team hits
+Vayne,Lulu,3,Lulu shields a weak early lane and protects late tumbling
+Vayne,Janna,2,Shield attack damage and disengage help Vayne survive to scale
+Vayne,Milio,2,Milio range narrows Vayne's short-range weakness
+Tristana,Leona,2,Leona stun lets Tristana stack Explosive Charge and jump safely
+Tristana,Alistar,2,Pulverize holds targets for full Explosive Charge burst
+Tristana,Nautilus,2,Root and knock-up give free charge stacks at level 2-3
+Tristana,Lulu,2,Haste and polymorph add damage and safety to her long-range scaling
+MissFortune,Leona,3,Solar Flare holds the team in Bullet Time
+MissFortune,Amumu,3,Curse of the Sad Mummy locks a team in Bullet Time
+MissFortune,Nautilus,2,Anchor root lets Miss Fortune channel full Bullet Time
+MissFortune,Rell,3,Magnet Storm drags targets into the Bullet Time cone
+MissFortune,JarvanIV,3,Cataclysm terrain traps targets inside Bullet Time
+MissFortune,Seraphine,2,Encore charm line holds a team in Bullet Time
+MissFortune,Maokai,2,Nature's Grasp roots a wide front for Bullet Time
+Jhin,Xerath,2,Stun confirms Deadly Flourish and both poke from long range
+Jhin,Morgana,2,Dark Binding chains into Deadly Flourish root
+Jhin,Lux,2,Binding guarantees Deadly Flourish and captive-audience follow-up
+Jhin,Bard,2,Cosmic Binding into W root and long-range ultimate picks
+Jhin,Karma,2,Tether and W chain while both poke for lane priority
+Jhin,Zyra,2,"Zyra root triggers Jhin W root, and plants wear targets for the fourth shot"
+Sivir,Karma,2,Two team speed tools make engage and disengage hard to answer
+Sivir,Lulu,2,Protects Sivir so she can bounce blades through a front line
+Sivir,Nautilus,2,On The Hunt runs Nautilus into hook and ult range
+Sivir,Alistar,2,On The Hunt covers Alistar's walk-up before W-Q
+Sivir,Hecarim,2,On The Hunt plus Hecarim speed converts directly to charge damage
+Sivir,Sion,2,Speed buff helps Sion lead a tank engage while Sivir pushes
+Xayah,Rell,2,Rell pulls enemies onto feathers for a mass recall root
+Xayah,Alistar,2,Alistar peel gives Xayah time to lay feathers
+Xayah,Nautilus,2,Nautilus root holds enemies on the feather line
+Xayah,Leona,2,Leona lockdown keeps targets on feathers for Bladecaller
+Smolder,TahmKench,2,Tahm soaks the lane and devours divers while Smolder stacks Q
+Smolder,Milio,2,Range and shields let Smolder stack safely and cleanse picks
+Smolder,Braum,2,Braum shields a weak early Smolder from poke and dives
+Smolder,Nautilus,2,Root holds targets for the centre of Smolder's ultimate
+Senna,TahmKench,3,Fasting Tahm front line soaks while Senna collects souls and heals him
+Senna,Nautilus,2,Hook makes the slow Senna W root easy to land
+Senna,Sion,2,Sion farms bot as a tank while Senna scales on souls
+Senna,Ornn,2,Ornn farms and tanks for a fasting Senna and later upgrades her item
+Corki,Nautilus,2,Nautilus holds targets for Corki's short-range early burst
+Corki,Rell,2,Rell engage gives Corki time to unload rockets and Gatling Gun
+Corki,Leona,2,Leona lockdown holds targets in Gatling Gun range at level 2-3
+Yunara,Lulu,3,Attack speed and Wild Growth boost Yunara's spreading attacks
+Yunara,Milio,2,Range buff helps an auto-attack carry stay behind the front line
+Yunara,Braum,2,Fast attacks stack Braum passive while he blocks projectiles
+Yunara,Rakan,2,Rakan groups enemies for Yunara's spreading attacks
+Nilah,Taric,2,Shared heals grow through Nilah passive and both want melee fights
+Nilah,Rell,2,Rell pull stacks with Apotheosis to hold a team together
+Nilah,Sona,2,Nilah passive amplifies Sona heals and shields
+Nilah,Nautilus,2,Nautilus lockdown gets the short-range Nilah into contact
+Ziggs,Nautilus,2,Root makes slow Ziggs bombs and Mega Inferno Bomb land
+Ziggs,Leona,2,Stunned targets cannot dodge Mega Inferno Bomb
+Ziggs,Rakan,2,Rakan knock-up and charm hold a group in the ultimate centre
+Taric,MasterYi,3,Bastion copies stun and shield onto Yi while Cosmic Radiance covers his dive
+Yasuo,Malphite,3,Unstoppable Force knocks up a team for Last Breath
+Yasuo,Diana,3,Moonfall pulls enemies in tight for Last Breath and steel tempest
+Yasuo,Gragas,3,Body slam and Explosive Cask are frequent airborne setups for Last Breath
+Yasuo,MonkeyKing,2,Two Cyclone knock-ups give Yasuo two ultimate windows
+Yasuo,Alistar,2,Pulverize is a fast area knock-up for Last Breath
+Yasuo,Rell,2,Crash Down knock-up opens Last Breath from bot lane
+Yasuo,Zac,2,Zac jump and ult knock up several targets for Last Breath
+Yasuo,Ornn,2,Call of the Forge God knock-up gives Yasuo a long-range entry
+Yasuo,Vi,2,Vi ultimate is a guaranteed point-and-click airborne for Yasuo
+Yone,Malphite,2,Unstoppable Force and Fate Sealed chain into one long knock-up
+Yone,Diana,2,Fate Sealed groups enemies for a full Moonfall
+Yone,Sejuani,2,Yone attacks stack Permafrost and both chain area CC
+Orianna,JarvanIV,3,"Ball rides Jarvan's flag combo, then Shockwave hits inside Cataclysm"
+Orianna,Nocturne,3,Paranoia carries the ball to the backline for a surprise Shockwave
+Orianna,MonkeyKing,3,Wukong dash and stealth deliver the ball under a Cyclone knock-up
+Orianna,Malphite,3,Ball on Malphite makes Unstoppable Force plus Shockwave near instant
+Orianna,Rengar,2,Ball follows Rengar's leap for Shockwave on a carry
+Orianna,Vi,2,Vi carries the ball onto a locked-down carry
+Orianna,Zac,2,Zac leap delivers the ball into a group from out of vision
+Orianna,Hecarim,2,Onslaught brings the ball through the enemy backline
+Orianna,Kennen,2,Ball on Kennen stacks Shockwave with Slicing Maelstrom
+Azir,Sejuani,2,Azir solo damage behind Sejuani; Glacial Prison covers his shuffle
+Azir,XinZhao,2,"Both separate the enemy team, with Xin ult and Emperor's Divide"
+Azir,Trundle,2,Pillar helps catch kiting targets for soldiers and drains front lines
+Azir,Lulu,2,Shield and haste boost Azir soldier DPS while Lulu peels
+Azir,Maokai,2,Maokai peel and roots hold enemies in soldier range
+Ahri,Vi,2,"Point-and-click ult makes Charm certain, then both dive the pick"
+Ahri,LeeSin,2,Mobile duo wins mid-jungle skirmishes and chains kick with Charm
+Ahri,Nocturne,2,Both can dive the same backline target from long range
+Ahri,JarvanIV,2,Knock-up guarantees Charm for an early kill
+Galio,Camille,3,Hero's Entrance follows Camille ultimate onto an isolated target
+Galio,JarvanIV,3,Galio lands on Jarvan inside Cataclysm for stacked area CC
+Galio,Nocturne,3,Paranoia dive gives Galio a target for a long-range Hero's Entrance
+Galio,XinZhao,2,Xin dives early and Galio follows by ultimate with a taunt
+Galio,Vi,2,Vi ult guarantees a target below Hero's Entrance
+Galio,Irelia,2,Galio ultimate protects Irelia dive while both chain area CC
+Galio,LeeSin,2,Lee dive or insec gives Hero's Entrance a landing point
+Galio,Diana,2,Moonfall holds enemies grouped under Hero's Entrance and taunt
+Galio,Rakan,2,Rakan dives first and Galio lands on top of the charm
+Taliyah,JarvanIV,2,"Weaver's Wall and Cataclysm trap targets, knock-ups set up E"
+Taliyah,LeeSin,2,Seismic Shove and kick throw enemies across Unraveled Earth
+Taliyah,Pantheon,2,Pantheon stun confirms Seismic Shove; both ults join sidelanes
+Taliyah,Elise,2,Cocoon guarantees Seismic Shove onto Unraveled Earth
+Taliyah,Nautilus,2,Long point-and-click CC sets up full Threaded Volley
+TwistedFate,Nocturne,3,Two semi-global ultimates collapse on one side lane
+TwistedFate,Shen,3,Destiny and Stand United create outnumbered fights anywhere
+TwistedFate,Pantheon,2,Gold card into Grand Starfall gives cross-map picks
+TwistedFate,Elise,2,Gold card guarantees Cocoon for early ganks
+TwistedFate,Rengar,2,Destiny reveals targets for Rengar and gold card holds them
+Sylas,JarvanIV,2,Jarvan engage gives Sylas a stable target for Abscond-Abduct
+Sylas,Vi,2,Double dive lets Sylas land chain on Vi's locked target
+Sylas,Maokai,2,Sapling and root control lets Sylas chain reliably
+Syndra,Vi,2,Vi knock-up guarantees Scatter the Weak and full burst
+Syndra,Elise,2,Cocoon chains with Scatter the Weak for early kills
+Syndra,Sejuani,2,Sejuani CC and frontline let Syndra set up spheres
+Viktor,JarvanIV,2,Cataclysm keeps targets inside Gravity Field and Arcane Storm
+Viktor,Sejuani,2,Glacial Prison holds enemies long enough for Gravity Field stun
+Viktor,Trundle,2,Pillar of Ice slows targets inside Gravity Field
+Viktor,XinZhao,2,Xin protects Viktor with Crescent Guard and controls early mid
+Cassiopeia,Sejuani,2,Sejuani holds melee targets in Miasma while Cassiopeia DPSes
+Ryze,Maokai,2,Realm Warp carries Maokai into flanking engage range
+Ryze,Camille,2,Realm Warp and Camille side pressure punish slow rotations
+Akali,JarvanIV,2,Cataclysm isolates a target while Akali dashes in
+Akali,Nocturne,2,Two backline divers split peel and vision
+Leblanc,Elise,2,Two early burst threats chain Cocoon and Ethereal Chains
+Leblanc,LeeSin,2,Fast early pair wins river skirmishes and invades
+Lissandra,Vi,2,Two targeted ultimates lock one carry in sequence
+Lissandra,JarvanIV,2,Frozen Tomb holds enemies inside Cataclysm
+Annie,JarvanIV,2,Cataclysm groups targets for flash Tibbers stun
+Annie,Amumu,2,Two instant area ultimates chain for a long lockdown
+Neeko,Rell,2,Magnet pull holds enemies in Pop Blossom
+Neeko,JarvanIV,2,Cataclysm keeps targets inside Pop Blossom's delayed stun
+Neeko,Varus,2,Tangle-Barbs root chains into Chain of Corruption
+Corki,Trundle,2,Trundle wins early river to cover Corki's scaling and drains tanks
+Hwei,Sejuani,2,Sejuani lockdown lets Hwei land area damage and his spreading ultimate
+Hwei,Maokai,2,Nature's Grasp holds a wide front for Hwei's area spells
+Hwei,Skarner,2,Impale drags targets into Hwei fear and damage zones
+Aurora,Vi,2,Vi pins one carry while Aurora's ultimate zone blocks his team
+Aurora,JarvanIV,2,Cataclysm and Aurora's ultimate zone trap a team twice
+Mel,Jinx,1,Rebuttal and root help protect a long-range siege
+Mel,Maokai,2,Maokai roots guarantee Mel's snare and stacked damage
+Locke,Vi,2,Vi lockdown supplies the hard CC Locke lacks for his marked execute
+Locke,Elise,2,Cocoon holds a target while Locke blinks in to burst
+Zaahen,Orianna,2,Ball on a diving Zaahen shields him and threatens Shockwave
+Zaahen,Lulu,2,Shields and Wild Growth prolong the extended fights Zaahen needs to stack
+Zaahen,Sejuani,2,Melee attacks help stack Permafrost for long stuns
+AurelionSol,Rell,2,Rell hold lets Aurelion Sol land his large ultimate and black hole
+AurelionSol,Maokai,2,Roots keep targets in the black hole while Maokai peels
+Anivia,Trundle,2,Pillar and Crystallize wall off escape paths
+Anivia,JarvanIV,2,Cataclysm holds enemies under Glacial Storm for full damage
+Veigar,Maokai,2,Maokai roots confirm Dark Matter and keep divers off
+Vex,Nocturne,2,Two long-range dives and fears hit the same backline
+Vex,Vi,2,"Vi pins a carry, making Shadow Surge an easy hit and reset"
+Zoe,Elise,2,Cocoon or Sleepy Trouble gives a free long-range Paddle Star
+Kassadin,Ivern,1,Ivern shields and bushes protect Kassadin until level 11
+Katarina,Amumu,2,Long area stun lets Katarina channel Death Lotus uninterrupted
+Katarina,Diana,2,Moonfall groups enemies in Death Lotus range
+Zed,JarvanIV,2,Cataclysm holds a carry inside Zed's shuriken angles
+Zilean,Ekko,1,Time Warp helps Ekko land Parallel Convergence and Chronoshift covers his dive
+Zilean,MasterYi,2,Time Warp speed and Chronoshift make Yi's dive hard to stop
+Zilean,Tryndamere,2,Chronoshift adds a second life after Undying Rage
+Ivern,Draven,2,Triggerseed and bush help a lane bully trade in extended fights
+Ivern,Rengar,2,Brushmaker gives Rengar leaps where no bush exists
+Ivern,Vayne,1,Shield slow and brush cover give Vayne more room to kite
+Kindred,Taric,2,Two invulnerability-style ultimates cover the same fight
+Kindred,Renekton,2,Early lane pressure top gives Kindred safe marks and invades
+Graves,TwistedFate,2,Gold card gives Graves a stationary target for full buckshot
+Nidalee,Pantheon,1,Pantheon stun ensures spear hits and early lane dives
+Nidalee,Renekton,2,Ruthless Predator stun guarantees a spear and early dives
+Elise,Renekton,2,Two stuns enable very early tower dives
+Elise,Jayce,2,Cocoon guarantees a full Shock Blast and early pressure
+LeeSin,Renekton,2,Strong early top side wins 2v2s and tower dives
+LeeSin,Rumble,2,Kick returns targets into The Equalizer
+JarvanIV,Rumble,3,Cataclysm walls enemies inside The Equalizer
+Sejuani,Rumble,2,Glacial Prison holds targets on The Equalizer
+Vi,Rumble,2,Vi lockdown forces a carry to stand in The Equalizer
+Nocturne,Rumble,2,Paranoia hides the angle and The Equalizer cuts the retreat
+JarvanIV,Kennen,2,Cataclysm holds enemies in Slicing Maelstrom for full stun stacks
+JarvanIV,Gnar,2,Cataclysm terrain provides a wall for GNAR!
+Sejuani,Gnar,2,Mega Gnar stacks Permafrost and both chain area CC
+Sejuani,Renekton,3,Renekton melee hits stack Permafrost for long gank stuns
+Sejuani,Jax,2,Jax fast attacks stack Permafrost for Sejuani
+Sejuani,KSante,2,Both stack Permafrost in melee and share the front line
+Sejuani,Ambessa,2,Ambessa quick melee hits proc Permafrost while Sejuani absorbs focus
+Sejuani,Sett,2,Sett melee attacks stack Permafrost and Facebreaker holds targets
+Sejuani,Aatrox,2,Permafrost stun lets Aatrox land Q sweet spots
+Maokai,Aatrox,2,Maokai roots hold targets on Darkin Blade edges
+Xerath,Maokai,2,Roots make Xerath long-range spells far easier to hit
+Vi,Aatrox,2,Vi knock-up helps Aatrox connect full Darkin Blade chains
+Vi,Camille,2,Two targeted ultimates isolate and lock one carry
+Vi,Jayce,2,Targeted lockdown confirms accelerated Shock Blast
+Nocturne,Camille,2,Paranoia and Hextech Ultimatum lock an isolated target
+Nocturne,Shen,3,Stand United shields Nocturne during dive and brings a taunt
+XinZhao,Shen,2,Shen ult follows Xin into early dives with shield and taunt
+Zac,Shen,2,Shield on Zac's long jump turns into a two-man engage
+XinZhao,Renekton,2,Early dive duo with chained point-and-click CC
+XinZhao,Jax,2,Xin protects the side lane early while Jax scales into split push
+MonkeyKing,Ornn,2,Ornn ram and Cyclone chain area knock-ups
+Lillia,Ornn,2,Ornn frontline and Brittle add time and damage for Lillia fights
+Lillia,Rell,2,Rell engage lets Lillia tag the full team for Lilting Lullaby
+Lillia,Zyra,1,Area damage and roots help Lillia stack burn before the drowsy ult
+Skarner,Ambessa,2,Skarner drags a target in and Ambessa executes the isolated carry
+Skarner,Rumble,2,Impale drags victims through The Equalizer
+Skarner,Renata,2,Impaled carries have no escape from Hostile Takeover
+Jinx,Ornn,2,Ornn front line buys rocket time and upgrades her core item
+Aphelios,Ornn,2,Ornn knock-up sets up Moonlight Vigil and upgrades a core item
+Azir,Ornn,2,Ornn frontline and item upgrade fit Azir's late-game DPS
+KogMaw,Ornn,2,Brittle and a tank wall suit a sustained tank-shredding carry
+Zeri,Sejuani,2,Sejuani frontline and stuns let short-range Zeri kite forward
+Jinx,Sejuani,2,Long stun and frontline keep divers out while rockets splash
+Kaisa,Vi,2,Vi knock-up adds plasma so Kai'Sa can ult to the same carry
+Kaisa,Nocturne,2,Paranoia dive marks targets that Kai'Sa can follow by ultimate
+Kaisa,JarvanIV,2,Jarvan CC applies plasma and Kai'Sa ults into Cataclysm
+Kalista,JarvanIV,2,Early skirmish pair with strong dragon control and engage
+Kalista,Nunu,2,Consume and Rend together make neutral objectives very hard to steal
+Kalista,Skarner,2,Fate's Call and Impale hold a target through repeated spears
+Belveth,Rakan,2,Rakan opens fights so Bel'Veth can reset and collect coral
+Belveth,Camille,2,Two skirmishers convert side pressure into void objectives
+Viego,Renekton,2,Early stun and brawls give Viego resets and possessions
+Viego,Nautilus,2,Nautilus lockdown secures the first takedown for Viego's reset
+Diana,Rell,2,Magnet pull and Moonfall stack on the same clump
+Fiddlesticks,Rell,2,Rell clump holds enemies inside Crowstorm
+Fiddlesticks,Zilean,2,Time Warp speeds a Crowstorm approach and revive covers it
+Karthus,Yuumi,1,Yuumi heals keep Karthus casting Defile in melee range
+Hecarim,Yuumi,2,Yuumi speed and heals amplify Hecarim charge damage
+Hecarim,Rakan,2,Two fast engagers reach the backline together
+Volibear,Rakan,1,Fast charm and knock-up help Volibear reach a target
+Pantheon,Leona,2,Two point-and-click or fast stuns enable early dives
+Pantheon,Renekton,2,Back-to-back targeted stuns win level 3 dives
+Shen,Kennen,1,Stand United shields Kennen as he flanks with Slicing Maelstrom
+Shen,Rengar,2,Stand United shields a leaping Rengar and adds a taunt
+Shen,Twitch,2,Stand United protects an exposed Twitch after a stealth opening
+Milio,Senna,1,Milio range and shields help Senna fight from distance
+Seraphine,Sona,2,"Double shield, heal and ultimate chain for scaling area fights"
+Amumu,Seraphine,2,Curse holds a group for Encore to hit everyone
+Poppy,Jayce,2,Poppy knocks away engage while Jayce sieges
+Poppy,Ezreal,1,Ezreal can lane safely as Poppy roams and denies dashes
+Rell,Leblanc,1,Rell hold makes Ethereal Chains and burst certain
+Bard,Yasuo,1,Bard long-range stun and portal give Yasuo gap closing options
+Tristana,Lissandra,1,Lissandra lockdown gives Tristana free charge stacks
+Trundle,Tristana,1,Trundle drains tank armour that Tristana then shoots
+Gwen,Sejuani,2,Sejuani leads the fight and Gwen helps stack Permafrost
+Gwen,Maokai,2,Maokai roots keep targets inside Gwen's snip centre
+Jax,Lulu,2,"Haste, shield and Wild Growth multiply Jax's dive"
+Irelia,Rakan,2,Rakan knock-up holds targets for Irelia stun and blade marks
+Fiora,TwistedFate,2,Destiny joins side lane fights to punish teams sending two at Fiora
+Sion,Azir,2,Sion soaks and starts fights while Azir supplies sustained damage
+Blitzcrank,Jinx,2,Rocket Grab pulls targets into chompers and rocket range
+Blitzcrank,MissFortune,2,A grabbed target eats full early burst and Bullet Time
+Brand,MissFortune,2,Double area ultimates burn a clumped team in river fights
+Malzahar,JarvanIV,2,Cataclysm and Nether Grasp remove a carry with targeted lockdown
+Malzahar,Vi,2,Two targeted ultimates chain-lock one carry through Flash
+Fizz,JarvanIV,2,Knock-up and Cataclysm make Chum the Waters hard to dodge
+Gangplank,TwistedFate,2,Two global ultimates swing side lane fights without early travel
+Gangplank,JarvanIV,2,Cannon Barrage slows and zones enemies inside Cataclysm
+Naafiri,Galio,2,Naafiri's long dive gives Hero's Entrance a backline landing point
+Qiyana,Rell,2,Rell clump against terrain sets up a wide Supreme Display stun
+Riven,LeeSin,2,Mobile early pair with chained knock-ups wins top river fights
+Olaf,Lulu,1,"Speed, shield and Wild Growth help Olaf reach carries during Ragnarok"
+Kayle,Shen,1,Stand United protects a scaling side laner and adds a second dive denial
+Velkoz,Nautilus,1,Lockdown keeps targets inside Life Form Disintegration Ray
+Swain,JarvanIV,2,Cataclysm keeps enemies in Demonflare drain range
+Swain,Jhin,1,Swain root and passive pull set up Deadly Flourish and Curtain Call picks
+Vladimir,Rakan,2,Rakan holds a group so Vladimir can land Hemoplague on several targets
+Vladimir,Maokai,2,Maokai peels and roots clumps for Hemoplague while Vladimir scales
+Mordekaiser,LeeSin,1,"Early ganks snowball Mordekaiser, who then removes the enemy carry or tank"
+Darius,Elise,2,Cocoon lets Darius reach and stack Hemorrhage for early dives
+Kayn,Galio,2,Umbral Trespass or a wall flank gives Galio a dive target to follow
+Khazix,Shen,1,Stand United shields Kha'Zix as he commits to an isolated target
+RekSai,Renekton,2,Targeted stun and knock-up combine for early tower dives
+Volibear,Elise,1,Tower-disabling Stormbringer and Cocoon enable early dives
+Rammus,Orianna,2,Powerball carries the ball in and taunt holds targets for Shockwave
+Shyvana,Orianna,2,Dragon's Descent carries the ball into a group for Shockwave
+Sion,Yasuo,2,Decimating Smash and Unstoppable Onslaught knock up for Last Breath
+Soraka,Vayne,1,"Steady heals carry Vayne through a weak lane, silence stops divers"
+Briar,Shen,1,Stand United covers Briar after she flies in with Certain Death

@@ -1,0 +1,32 @@
+/** Short names for the generated API schemas. Run `npm run gen:api` after a backend contract change. */
+import type { Schemas } from './client'
+
+export type Role = Schemas['Role']
+export type Side = Schemas['Side']
+export type TeamKey = Schemas['TeamKey']
+export type Champion = Schemas['Champion']
+export type ChampionCatalogue = Schemas['ChampionCatalogue']
+export type RuleSet = Schemas['RuleSet-Output']
+export type SeriesSummary = Schemas['SeriesSummary']
+export type SeriesState = Schemas['SeriesState']
+export type SeriesCreate = Schemas['SeriesCreate']
+export type GameState = Schemas['GameState']
+export type TeamDraft = Schemas['TeamDraft']
+export type Unavailable = Schemas['Unavailable']
+export type DraftEvaluation = Schemas['DraftEvaluation']
+export type CompEvaluation = Schemas['CompEvaluation']
+export type RecommendationSet = Schemas['RecommendationSet']
+export type Recommendation = Schemas['Recommendation']
+export type PoolOutlook = Schemas['PoolOutlook']
+export type TeamSummary = Schemas['TeamSummary']
+export type TeamProfile = Schemas['TeamProfile']
+export type Stat = Schemas['Stat']
+export type ScoutingReport = Schemas['ScoutingReport']
+export type ReportSummary = Schemas['ReportSummary']
+export type DatasetInfo = Schemas['DatasetInfo']
+export type SourceInfo = Schemas['SourceInfo']
+export type ImportResult = Schemas['ImportResult']
+export type ClusterResult = Schemas['ClusterResult']
+
+export const ROLES: Role[] = ['TOP', 'JUNGLE', 'MID', 'ADC', 'SUPPORT']
+export const ROLE_LABEL: Record<Role, string> = { TOP: 'Top', JUNGLE: 'Jungle', MID: 'Mid', ADC: 'Bot', SUPPORT: 'Support' }

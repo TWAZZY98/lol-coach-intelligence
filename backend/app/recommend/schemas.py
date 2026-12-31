@@ -29,6 +29,7 @@ class ScorePart(BaseModel):
     label: str
     score: float    # 0-100
     weight: float   # 0-1
+    informed: bool  # False = nothing known yet, the score is the neutral 50
     explanation: str
 
 
@@ -53,3 +54,29 @@ class RecommendationSet(BaseModel):
     opponent_name: str | None
     opponent_is_sample: bool
     method: str
+
+
+class PoolChampion(BaseModel):
+    champion_id: str
+    picks: int
+    wins: int
+    available: bool
+
+
+class RolePool(BaseModel):
+    role: Role
+    viable_left: int = Field(description="champions rated 0.5+ in this role that are still open to this side")
+    viable_total: int
+    known: list[PoolChampion] = Field(description="champions the scouted team has played in this role")
+    known_left: int | None = Field(description="null when the team is not scouted")
+    pressure: str = Field(description="low | medium | high | unknown: how close the team is to leaving its known pool")
+
+
+class PoolOutlook(BaseModel):
+    """How the Fearless pool has shrunk, per side and role."""
+
+    game_number: int
+    locked_total: int
+    blue: list[RolePool]
+    red: list[RolePool]
+    insights: list[str]

@@ -1,0 +1,499 @@
+champion,countered_by,strength,reason
+Aatrox,Fiora,2,Riposte blocks a Darkin Blade knock-up and healing loses to vital true damage
+Aatrox,Irelia,2,Bladesurge dashes through Q sweet spots and her stun interrupts combos
+Aatrox,Kled,2,Grievous wounds on W and remount health win all-ins
+Aatrox,Jax,1,Counter Strike and long trades punish missed Darkin Blades
+Aatrox,Riven,2,Short dashes dodge Q edges and burst through his cooldown gaps
+Ambessa,Poppy,3,Steadfast Presence stops the passive dashes Ambessa needs to fight
+Ambessa,Renekton,2,Point-and-click stun halts her dash chain and wins early trades
+Ambessa,Jax,2,Counter Strike dodges and stuns her in extended melee trades
+Camille,Jax,2,Counter Strike blocks empowered Q hits and outduels extended trades
+Camille,Renekton,2,Early burst and stun win every short trade before she scales
+Camille,Darius,2,Bleed and pull punish her when she hooks into melee early
+Camille,Poppy,2,Steadfast Presence stops Hookshot and Heroic Charge pins her to walls
+Chogath,Fiora,3,Percent true damage shreds his health and she parries Rupture
+Chogath,Gwen,2,Percent-health snips ignore his stacked health
+Chogath,Vayne,2,Silver Bolts and Tumble beat a slow immobile health tank
+Darius,Vayne,2,Kites him with Tumble and Condemn so he cannot stack bleed
+Darius,Quinn,2,Vault cancels his approach and range denies bleed stacks
+Darius,Kennen,2,Range and energy stun keep Darius away from trades
+Darius,Kayle,1,Slows and range kite him once she reaches level 6
+DrMundo,Fiora,3,Vital true damage ignores the health he stacks
+DrMundo,Gwen,3,Percent-health damage cuts through Mundo's health stacking
+DrMundo,Vayne,3,Silver Bolts true damage scales with his maximum health
+DrMundo,Trundle,2,Subjugate steals the resistances and health he relies on
+DrMundo,Olaf,2,Reckless Swing true damage and early strength beat his weak lane
+Fiora,Malphite,2,Armour and Ground Slam attack speed slow blunt her trades
+Fiora,Kennen,2,Ranged poke and multiple stuns are hard to Riposte together
+Fiora,Poppy,2,Steadfast Presence stops Lunge and Heroic Charge punishes walls
+Fiora,Quinn,2,Blind and Vault deny vital trades from range
+Gangplank,Irelia,3,Dashes onto low barrels and all-ins before he scales
+Gangplank,Fiora,2,Gap closes past barrels and Riposte blocks the slow or stun follow-up
+Gangplank,Jayce,2,Ranged pressure contests barrels and bullies his weak early lane
+Gangplank,Camille,2,Hookshot all-ins reach him between barrel cooldowns
+Garen,Vayne,3,Range and Tumble kite him and stop his passive regeneration
+Garen,Teemo,2,Blind and poison deny Q damage and passive regeneration
+Garen,Quinn,2,Harasses from range and Vaults away from Decisive Strike
+Garen,Camille,2,Adaptive true damage and mobility outscale his armour stacking
+Gnar,Irelia,2,Bladesurge closes gaps on Mini Gnar through his minion wave
+Gnar,Jax,2,Counter Strike dodges his autos and Leap Strike reaches Mini Gnar
+Gnar,Yone,1,Spirit dash engages Mini Gnar and returns before the transform punish
+Gragas,Gwen,2,Heals through poke and scales past his front line with percent damage
+Gragas,Mordekaiser,1,Outlasts small magic burst with shield and ults the tank away
+Gragas,Camille,1,True damage and sticking power beat him in side lanes
+Gwen,Renekton,2,Early burst and stun punish her weak first levels
+Gwen,Riven,2,Mobility and early burst beat her before she can stack snips
+Gwen,Kled,2,Early all-ins and dismount health swing outlast her mist
+Gwen,Tryndamere,2,Undying Rage outlasts her damage and strong autos win early trades
+Heimerdinger,Sion,2,Decimating Smash clears turrets from range and he farms safely
+Heimerdinger,Yone,2,Clears turrets with sweeping attacks and dives over them
+Heimerdinger,Irelia,3,Turrets are Bladesurge targets that heal her and stack her passive
+Illaoi,Mordekaiser,3,Realm of Death removes her from her tentacles and deletes ult value
+Illaoi,Gwen,2,Hallowed Mist blocks tentacles outside it and dashes dodge the rest
+Illaoi,Vayne,2,Range and Tumble avoid tentacle slams and Test of Spirit
+Illaoi,Yone,2,Mobility dodges Test of Spirit and slams
+Irelia,Jax,3,Counter Strike blocks her auto-attack damage and stuns her
+Irelia,Renekton,2,Ruthless Predator burst wins before she stacks her passive
+Irelia,Volibear,2,Point-and-click stun and heal win extended early brawls
+Irelia,Sett,1,Haymaker punishes her when she commits to all-ins
+Jax,Malphite,2,Attack speed slow and armour reduce his auto-attack damage
+Jax,Kennen,1,Ranged harass and stuns make his farm and leaps costly
+Jax,Gragas,2,Ability-based magic trades ignore Counter Strike and Q sustain
+Jayce,Irelia,3,Dashes on minions past his gate and wins all-ins
+Jayce,Yone,2,Soul Unbound reaches him quickly and scales far better
+Jayce,Malphite,2,Armour stacking blunts his damage and ult punishes low mobility
+Jayce,Camille,2,Hookshot reaches him once hammer knock-back is down
+KSante,Gwen,3,Percent-health magic damage shreds his armour-heavy build
+KSante,Fiora,3,Riposte blocks his pull or ult and vitals deal true percent damage
+KSante,Vayne,2,True percent-health damage with Tumble to avoid short-range CC
+KSante,Mordekaiser,2,Sustained magic damage beats him isolated in Realm of Death
+Kayle,Irelia,3,Bladesurge all-ins on a very weak early-level Kayle
+Kayle,Jayce,2,Ranged burst zones her off the wave before level 6
+Kayle,Camille,2,Hookshot and true damage kill her before she scales
+Kayle,Nasus,2,Wither removes most of her attack speed and movement
+Kennen,Irelia,1,Bladesurge closes distance and breaks his spacing in lane
+Kennen,Yone,2,Dashes reach him and his lifesteal outlasts poke
+Kled,Poppy,2,Steadfast Presence blocks Jousting and shield absorbs early burst
+Kled,Kennen,2,Range and stun prevent him from sticking after Beartrap
+Malphite,Sylas,2,Steals Unstoppable Force and heals through his short trades
+Malphite,Mordekaiser,2,Magic damage ignores armour and he outlasts Malphite mana
+Malphite,Gwen,2,Magic percent-health damage ignores his armour stacking
+Malphite,Ornn,2,Brittle deals percent-health damage and he matches engage
+Mordekaiser,Fiora,2,Dodges slow abilities and parries his pull before out-duelling him
+Mordekaiser,Vayne,2,Range and Tumble keep him from stacking Darkness Rise
+Mordekaiser,Olaf,2,"Ragnarok ignores his pull and slow, and early axe trades win"
+Nasus,Darius,3,Zones him from stacking and bleeds him out early
+Nasus,Vayne,2,Kites a slow melee champion and shreds health
+Nasus,Teemo,2,Blind misses his empowered Q and poison zones him
+Olaf,Vayne,2,Condemn and Tumble keep space even when Ragnarok ignores CC
+Olaf,Jax,1,Counter Strike dodges his fast attacks in extended trades
+Ornn,Fiora,3,Percent true damage and Riposte on his charge or ram
+Ornn,Gwen,2,Percent-health magic damage and Hallowed Mist avoid his ult
+Ornn,Vayne,2,Silver Bolts and range beat a slow health stacker
+Poppy,Mordekaiser,2,Magic damage ignores armour and he does not need dashes
+Poppy,Olaf,2,Ragnarok ignores her knock-back and stun and he out-trades her early
+Poppy,Garen,1,Regeneration and armour outlast her poke; he needs no dash
+Quinn,Malphite,2,Armour and Seismic Shard beat her physical poke
+Quinn,Akali,2,Shroud drops targeting and dashes close range on her
+Renekton,Quinn,2,Vault interrupts his dash trade and range denies fury
+Renekton,Vayne,2,Condemn stops his Slice and Dice and she outscales him hard
+Renekton,Kennen,2,Range pokes him and stun halts his short trades
+Renekton,Garen,1,Courage reduces his burst and he outlasts short trades
+Riven,Renekton,2,Point-and-click stun breaks her combo and he wins early
+Riven,Kennen,2,Range and stuns interrupt her dash approach
+Riven,Garen,2,Silence stops her combo and Courage absorbs burst
+Riven,Poppy,2,Steadfast Presence stops dashes and shield absorbs trades
+Rumble,Sion,1,Pushes back safely and survives heat trades with shield and health
+Rumble,Ornn,2,Magic resist and knock-ups survive Flamespitter and answer with CC
+Rumble,Yone,2,Soul Unbound trades return him before full Flamespitter damage
+Sett,Vayne,3,Kites his short range and denies Haymaker from distance
+Sett,Quinn,2,Vault and range prevent his fist-fight trades
+Sett,Gwen,2,Dodges Haymaker centre and Mist denies the follow-up
+Shen,Mordekaiser,2,Magic pressure out-trades him and Realm of Death stops his ult use
+Shen,Darius,2,Decimate goes through Spirit's Refuge and bleed wins extended trades
+Shen,Gwen,2,Ability damage and shove force him to choose tower or ult
+Singed,Teemo,2,Ranged harass and speed avoid the poison trail
+Singed,Vayne,2,Range and Condemn stop his fling approach
+Singed,Kled,2,Beartrap and all-ins hold him in place
+Sion,Fiora,3,Parries Decimating Smash or ult and shreds health
+Sion,Gwen,3,Percent-health damage cuts through his infinite health stacks
+Sion,Vayne,2,Silver Bolts true damage and dodges slow telegraphed spells
+Sion,Camille,2,Adaptive true damage and mobility avoid his slow charge
+TahmKench,Gwen,3,Percent-health magic damage burns through Thick Skin
+TahmKench,Vayne,3,Range and true damage cancel his stacks and health
+TahmKench,Fiora,3,Vital damage and Riposte on tongue lash or Abyssal Dive
+Teemo,Yone,1,Soul Unbound closes range and returns safely
+Teemo,Gwen,1,Ability snips are less affected by blind and she scales better
+Trundle,Gwen,2,Magic damage and dashes avoid his physical steroid duel
+Tryndamere,Malphite,3,Ground Slam attack speed slow and armour cripple his DPS
+Tryndamere,Jax,2,Counter Strike dodges his autos and stuns him during Rage
+Tryndamere,Renekton,2,Early stun burst wins lane and denies fury building
+Tryndamere,Nasus,2,Wither removes attack and movement speed during Undying Rage
+Urgot,Fiora,2,Riposte blocks Disdain or his ultimate and she dodges Purge
+Urgot,Gwen,2,Mist blocks ranged shotgun knees and percent damage wins fights
+Vladimir,Irelia,2,Early dive and healing beat his long cooldown pool
+Volibear,Vayne,2,"Condemn and range keep him off, and Silver Bolts beat health"
+Volibear,Gwen,2,Percent damage and Mist beat him once she has items
+Warwick,Vayne,2,Range denies his healing trades and Condemn stops Jaws
+Yorick,Irelia,2,Ghouls are free Bladesurge resets and healing targets
+Yorick,Tryndamere,2,Wins the split duel and spins out of Dark Procession
+Yorick,Fiora,2,Riposte stops Mourning Mist slow and she wins long side duels
+Zaahen,Fiora,2,Riposte can negate his Q knock-up and she out-duels tanks and bruisers
+Zaahen,Poppy,2,Steadfast Presence stops his E dash and ult knocks him from long fights
+Zaahen,Vayne,2,Kites a melee champion who needs extended contact to stack
+Zaahen,Renekton,1,Short burst trades win before he can stack for a long fight
+Aatrox,Vayne,2,Tumble avoids Q edges and Condemn breaks his approach
+Vayne,Malphite,2,"Armour, attack speed slow and a point-blank engage answer top Vayne"
+Ahri,Kassadin,1,Null Sphere shield and magic reduction blunt her burst after level 6
+Ahri,Yasuo,2,Wind Wall blocks Charm and Orb and he can dash around skillshots
+Ahri,Fizz,2,Playful Trickster dodges Charm and he bursts her back
+Ahri,Vex,2,Dash-triggered passive fear and burst punish Spirit Rush
+Akali,Galio,3,"Taunt, magic shield and tankiness answer her burst dives"
+Akali,Vex,3,Fear procs on each dash and interrupt her combo
+Akali,Lissandra,3,Point-and-click root and Frozen Tomb stop her when she exits shroud
+Akshan,Malphite,1,Armour and engage reduce his physical skirmish pattern
+Akshan,Vex,1,"Swing and dash trigger Doom, and burst punishes his short range"
+Anivia,Kassadin,2,Riftwalk passes the wall and he outscales skirmishes from level 6
+Anivia,Fizz,2,Trickster dodges stun and he dives a slow immobile mage
+Anivia,Xerath,2,Pokes beyond her range while she must stand and channel storm
+Annie,Orianna,2,Outranges her and shields through short burst windows
+Annie,Xerath,2,Longer range denies Annie flash engage distance
+Annie,Syndra,2,Higher range and push keep Annie out of stun distance
+AurelionSol,Fizz,3,Gap closes and bursts him during his channelled breath
+AurelionSol,Akali,2,Dashes reach an immobile scaler and shroud breaks his sightline
+AurelionSol,Yasuo,2,Mobile early all-ins punish a slow channel mage
+AurelionSol,Leblanc,2,Early burst and roams punish a slow scaler
+Aurora,Vex,2,Hops trigger her passive fear and she matches wave clear
+Aurora,Galio,1,Magic shield and taunt blunt her short burst windows
+Azir,Sylas,2,Gap closes behind soldiers and steals Emperor's Divide
+Azir,Xerath,2,Outranges soldiers and punishes his weak early trades
+Azir,Syndra,2,Stronger early burst and stun outrange soldier trades
+Azir,Vi,2,Targeted ultimate reaches him through soldiers and his shuffle
+Azir,Nocturne,2,Paranoia dives him and spell shield ignores one peel tool
+Cassiopeia,Syndra,1,Outranges Twin Fang and pushes her away with Scatter
+Cassiopeia,Xerath,2,Pokes from outside poison range on a short-range mage
+Corki,Yasuo,2,Wind Wall blocks rockets and he can all-in after Valkyrie
+Corki,Leblanc,2,Early burst punishes his weak first levels and short trades
+Diana,Vex,2,Lunar Rush triggers fear and she bursts her on entry
+Ekko,Vex,2,Dash fear interrupts his combo before Chronobreak value
+Ekko,Galio,1,Shield and taunt outlast his burst while Galio clears waves
+Fizz,Galio,2,Magic shield and wave clear limit his burst and roams
+Fizz,Lissandra,3,Point-and-click root and self Frozen Tomb deny his burst
+Fizz,Vex,2,Fear on dashes stops Urchin Strike trades
+Galio,Cassiopeia,2,Sustained poison DPS and grounding beat a short-range tank mage
+Galio,Azir,2,Outranges him with sustained soldier damage and ult blocks entry
+Galio,Taliyah,1,Pushes from range and matches his roams with Weaver's Wall
+Hwei,Fizz,2,Trickster dodges a key spell and he bursts an immobile mage
+Hwei,Yasuo,2,Wind Wall blocks projectile spells and he dives immobile mages
+Hwei,Naafiri,2,Fast lock-on dash reaches an immobile mage
+Kassadin,Pantheon,2,Physical targeted stun and early burst deny his weak lane
+Kassadin,Zed,2,Physical damage bypasses his magic reduction and zones farm
+Kassadin,Tristana,3,Physical range pressure and tower damage win before level 6
+Kassadin,Lucian,2,Physical ranged burst zones him from the wave early
+Katarina,Galio,2,Taunt interrupts Death Lotus and he resists magic burst
+Katarina,Vex,2,Fear on Shunpo stops daggers and Death Lotus
+Katarina,Malzahar,2,Void Shift absorbs the first hit and suppress stops her resets
+Katarina,Annie,2,Instant targeted stun interrupts Death Lotus and burst wins trades
+Leblanc,Galio,2,Magic shield and wave clear survive burst and reduce roams
+Leblanc,Malzahar,2,Void Shift blocks combo openers and voidlings push her in
+Leblanc,Lissandra,2,Instant root punishes Distortion and she matches wave push
+Leblanc,Vex,2,Distortion triggers fear and Vex pushes waves safely
+Lissandra,Cassiopeia,2,Sustained DPS and no-dash zones out-trade her in lane
+Lissandra,Ziggs,1,Safer long-range clear keeps her pinned out of Ice Shard range
+Locke,Lissandra,2,Point-and-click root and Frozen Tomb stop him after he blinks in
+Locke,Galio,2,Magic resistance shield and taunt answer his magic burst
+Locke,Vex,2,Blink and dash entries trigger her passive fear
+Locke,Malzahar,1,Spell shield blunts the opener and suppression pins him
+Lux,Fizz,3,Trickster dodges Binding and he bursts an immobile mage
+Lux,Yasuo,2,Wind Wall stops Binding and dashes bypass her poke
+Malzahar,Cassiopeia,1,Clears voidlings quickly and wins sustained trades
+Malzahar,Olaf,2,Ragnarok removes suppression threat and he runs him down
+Malzahar,Xerath,2,Pops Void Shift from long range and outpokes his short combo
+Mel,Akali,2,Dashes and melee magic burst offer little for Rebuttal to reflect
+Mel,Fizz,2,"Untargetable hop dodges snare, then melee burst avoids reflection"
+Mel,Sylas,2,Melee burst is not reflected and he reaches an immobile mage
+Naafiri,Lissandra,2,Root and Frozen Tomb stop her after a predictable dash
+Naafiri,Annie,2,Stun and Tibbers burst answer her when she commits to melee
+Neeko,Syndra,1,Outranges her engage and pushes safely
+Neeko,Leblanc,1,Mobility dodges Tangle-Barbs and punishes long cooldowns
+Orianna,Syndra,2,Longer burst range forces her off the wave early
+Orianna,Fizz,2,Trickster dodges Shockwave and he gets under her ball zone
+Orianna,Leblanc,2,Early burst and quick repositioning beat slow ball trades
+Orianna,Yasuo,1,Dashes on the wave avoid the ball and he heals through poke
+Qiyana,Lissandra,2,Instant root and Frozen Tomb deny her short combo
+Qiyana,Malzahar,2,Void Shift absorbs burst openers and he pushes against roams
+Ryze,Cassiopeia,2,Higher sustained damage and Miasma win short-range mage duels
+Ryze,Syndra,2,Outranges his targeted combos and pushes him away
+Ryze,Xerath,2,Long range poke punishes his need to approach
+Sylas,Cassiopeia,3,Miasma grounds his dashes and Twin Fang outdamages his sustain
+Sylas,Vex,2,Passive fear on Abscond or Abduct stops his combo before it lands
+Sylas,Poppy,2,Steadfast Presence stops both of his dash casts
+Syndra,Fizz,3,Trickster dodges Scatter and he bursts an immobile mage
+Syndra,Yasuo,2,Wind Wall blocks Unleashed Power and wave dashes dodge her spheres
+Syndra,Xerath,1,Outranges her Dark Sphere poke in slow lanes
+Taliyah,Leblanc,2,Mobility avoids Shove and burst punishes her roams
+Taliyah,Yasuo,2,Wind Wall blocks Threaded Volley and Boulder
+Taliyah,Fizz,2,Trickster dodges Seismic Shove and he can match roams
+Talon,Malzahar,2,Void Shift reduces burst and voidlings pin him to waves
+Talon,Galio,1,Tankiness survives his combo and ult answers his roams
+Talon,Pantheon,2,Targeted stun and shield win early physical trades
+TwistedFate,Fizz,2,Dodges Gold Card with Trickster and bursts him
+TwistedFate,Yasuo,2,Wind Wall blocks Gold Card and he wins early trades
+TwistedFate,Leblanc,2,Quick burst and mobility punish a short-range immobile laner
+TwistedFate,Sylas,2,Heals through poke and steals Destiny for matching roams
+Veigar,Fizz,2,Trickster leaves Event Horizon and he bursts him early
+Veigar,Kassadin,1,Riftwalk crosses the cage and magic reduction cuts burst
+Veigar,Xerath,2,Outranges him and does not need to enter the cage
+Veigar,Leblanc,2,Early burst punishes slow stacking and long cage cooldown
+Vex,Cassiopeia,2,No dashes to trigger fear and stronger sustained damage
+Vex,Anivia,2,"No dashes, better zone control and an egg against burst"
+Vex,Xerath,2,Outranges her with no dash to trigger Doom
+Viktor,Fizz,2,Trickster escapes Gravity Field and he bursts him early
+Viktor,Leblanc,2,Distortion trades punish his weak early levels
+Viktor,Syndra,2,Longer range and earlier burst win lane control
+Viktor,Naafiri,2,Direct dash reaches an immobile mage before Gravity Field stuns
+Vladimir,Cassiopeia,3,High sustained DPS and longer range beat him before two items
+Vladimir,Anivia,2,Zone and stun punish his short range after pool is used
+Vladimir,Kassadin,2,Riftwalk follows him after pool and magic shield cuts trades
+Xerath,Fizz,3,Dodges stun with Trickster and one-shots an immobile mage
+Xerath,Zed,3,Death Mark reaches him behind range and shadows dodge stun
+Xerath,Yone,2,Spirit dash and ult close range on an immobile mage
+Yasuo,Renekton,2,Targeted stun and burst ignore Wind Wall and his shield
+Yasuo,Pantheon,2,Targeted stun and Aegis beat his early trades
+Yasuo,Annie,2,Targeted stun and burst punish his short range
+Yasuo,Vex,2,Every dash can trigger her passive fear and break his entry
+Yone,Renekton,2,Early targeted stun and burst punish his weak first levels
+Yone,Vex,2,Fear hits him as he dashes in with Soul Unbound
+Yone,Jax,2,Counter Strike blocks his auto-based damage and stuns
+Yone,Pantheon,2,Targeted stun and Aegis win early all-ins
+Zed,Lissandra,2,Self Frozen Tomb denies Death Mark and root holds him
+Zed,Malzahar,2,Void Shift absorbs poke and suppression punishes Death Mark
+Zed,Galio,1,Taunt on return point and wave clear limit his kill windows
+Zed,Kayle,1,Divine Judgment denies the Death Mark detonation
+Zoe,Fizz,2,Trickster dodges bubble and he reaches a squishy mage
+Zoe,Yasuo,3,Wind Wall blocks Paddle Star and Sleepy Trouble
+Zoe,Sylas,2,Heals and dashes past a missed bubble to all-in
+Amumu,Olaf,2,Ragnarok ignores bandage and ultimate CC
+Amumu,Morgana,2,Black Shield blocks bandage and Curse on a key ally
+Belveth,Rammus,2,Taunt and armour punish a fast auto-attacking diver
+Belveth,Jax,2,Counter Strike blocks her attack-heavy Royal Maelstrom duel
+Briar,Poppy,2,Steadfast Presence and ult deny Blood Frenzy access
+Briar,Trundle,1,Steals stats and wins healing duels against her autos
+Diana,Poppy,2,Steadfast Presence stops Lunar Rush entries
+Ekko,Poppy,2,Steadfast Presence blocks Phase Dive
+Elise,Trundle,2,Outduels her in extended fights and outscales early burst
+Elise,Olaf,2,Ragnarok ignores Cocoon and he wins invades
+Evelynn,LeeSin,2,Early invades and Tempest reveal punish her pre-6 phase
+Evelynn,RekSai,2,Tremor sense detects movement and early duels punish her farm
+Evelynn,Elise,2,Early skirmish power wins before Evelynn reaches level 6
+Fiddlesticks,LeeSin,2,Early invades hit a weak duelist and kick interrupts drain
+Fiddlesticks,Nidalee,2,Fast clear and counter-jungling punish his fragile early game
+Graves,Rammus,2,Armour stacking and taunt beat physical buckshot autos
+Graves,Sejuani,1,Tank armour and long CC outvalue him in five-on-five fights
+Hecarim,Poppy,3,Steadfast Presence halts the charge and her stun follows
+Hecarim,Trundle,2,Pillar blocks the charge path and he wins duels
+Ivern,Nidalee,2,Early invades punish a jungler who cannot duel
+Ivern,Graves,2,Invades and burst smoke out an early weak duelist
+JarvanIV,Poppy,2,Steadfast Presence stops the flag dash knock-up
+JarvanIV,Trundle,1,Wins direct duels and pillar interrupts flag-and-drag
+Karthus,Nocturne,2,Paranoia reaches an immobile caster and wins early duels
+Karthus,LeeSin,2,Early invades punish a weak duelist with no escape
+Kayn,Elise,2,Early dueling and ganks win before his form unlocks
+Kayn,LeeSin,2,Early invades slow orb collection and win duels
+Khazix,Rammus,1,Armour and taunt survive isolation burst
+Khazix,LeeSin,2,Tempest reveals stealth and early duels favour Lee
+Kindred,Elise,2,Early burst and Cocoon punish mark invades
+Kindred,Nocturne,2,Point-and-click dive reaches her and shroud blocks a slow
+LeeSin,Poppy,2,Steadfast Presence stops both dash tools
+LeeSin,Sejuani,2,Survives early burst and scales into far better teamfights
+LeeSin,Trundle,2,Stat steal and sustain win extended camp fights
+Lillia,Nocturne,2,Paranoia reaches her past kiting distance and shield blocks sleep
+Lillia,JarvanIV,2,Cataclysm terrain stops her speed-based kiting
+Lillia,Belveth,2,Dashes stick to her and wins long duels
+MasterYi,Rammus,3,Taunt and Defensive Ball Curl reflect his attack-speed damage
+MasterYi,Jax,3,Counter Strike dodges his attacks and stuns him
+MasterYi,Poppy,1,Hard CC and Keeper's Verdict remove him from a reset fight
+MonkeyKing,Trundle,2,Subjugate steals bruiser resistances and wins duels
+MonkeyKing,Poppy,2,Steadfast Presence blocks Nimbus Strike entry
+Nidalee,Rammus,1,Fast ganks and magic resist items outlast poke
+Nidalee,Vi,1,Targeted ultimate ignores pounce kiting and she scales better
+Nocturne,Lissandra,2,Self Frozen Tomb or root answers a predictable single-target dive
+Nunu,Trundle,2,Wins river duels and blocks snowball with pillar
+Nunu,Olaf,2,Ragnarok ignores snowball CC and he wins smite fights by dueling
+Olaf,Trundle,2,Steals resistances and matches healing in extended duels
+Pantheon,Trundle,2,Outlasts his burst and wins longer duels as the game goes on
+Pantheon,Poppy,2,Stops Shield Vault and armour absorbs early burst
+Qiyana,Poppy,2,Steadfast Presence stops both dashes of her combo
+Rammus,Lillia,2,Magic percent burn ignores armour and she kites his engage
+Rammus,Gwen,2,Magic damage ignores armour and snips are ability-based
+RekSai,Trundle,2,Wins extended duels and scales better
+RekSai,Poppy,2,Steadfast Presence stops tunnel dash entry
+Rengar,Rammus,2,Armour and taunt survive his leap burst
+Rengar,Lulu,2,Polymorph and Wild Growth stop his leap assassination
+Sejuani,Trundle,3,Subjugate steals her tank stats and pillar blocks Arctic Assault
+Sejuani,Lillia,2,Percent-health burn and kiting beat a slow tank
+Sejuani,Gwen,2,Percent-health magic damage cuts through frontline stats
+Shaco,LeeSin,2,Tempest reveals stealth and Lee wins early duels
+Shyvana,Trundle,2,Outduels her pre-6 and pillar blocks dragon entry
+Shyvana,Vayne,2,Kites her between dragon forms and Silver Bolts beat health stacking
+Skarner,Trundle,3,Subjugate steals health and resistances from a tank jungler
+Skarner,Lillia,2,Outkites his charge and burns through health stacking
+Skarner,Olaf,2,Ragnarok ignores Impale and early duels favour Olaf
+Taliyah,Nocturne,2,Shroud blocks Seismic Shove and Paranoia bypasses her zone
+Udyr,Lillia,2,Outkites a melee champion without a dash
+Udyr,Vayne,2,Condemn and Tumble kite him and Silver Bolts cut health
+Vi,Poppy,3,Steadfast Presence stops Vault Breaker and Keeper's Verdict ends dives
+Vi,Trundle,2,Steals stats in duels and pillar interrupts Vault Breaker
+Vi,Morgana,2,Black Shield blocks Vi's ultimate knock-up on a carry
+Viego,JarvanIV,2,Early duels and burst CC punish him before resets
+Viego,Trundle,2,Wins long duels and drains him before a reset
+Viego,Rammus,2,Taunt and armour deny his attack-based damage
+Volibear,Trundle,2,Pillar kites him and Subjugate steals tank stats
+Warwick,Trundle,2,Steals stats in extended healing duels
+XinZhao,Trundle,2,Wins extended duels and outscales early dives
+XinZhao,Jax,2,Counter Strike blocks Three Talon Strike autos
+Zac,Trundle,2,Pillar interrupts Elastic Slingshot and Subjugate drains him
+Zac,Gwen,2,Percent-health magic damage melts his health pool
+Zac,Poppy,2,Steadfast Presence stops the slingshot landing on allies
+Gwen,JarvanIV,1,Cataclysm and early burst punish a slow first clear in the jungle
+Zyra,Nocturne,2,Paranoia dives an immobile caster and shield blocks root
+Brand,Nocturne,2,Paranoia reaches an immobile mage through his poke range
+Aphelios,Draven,2,Early lane bully punishes a slow immobile scaler
+Aphelios,Lucian,2,Dash trades and early burst punish his immobility
+Aphelios,Nocturne,2,Paranoia reaches a carry with no dash
+Aphelios,Vi,2,Targeted ultimate locks a carry with no escape
+Ashe,Lucian,2,Burst dash trades beat her slow sustained damage
+Ashe,Sivir,2,Spell Shield negates Enchanted Crystal Arrow and she clears waves faster
+Ashe,Samira,2,"Blade Whirl destroys arrows and volley, then she dives an immobile carry"
+Caitlyn,Tristana,1,Rocket Jump all-in with charge burst punishes her short trades
+Caitlyn,Sivir,2,Clears pushed waves fast and Spell Shield blocks net or ult
+Corki,Draven,2,Higher early axe damage wins trades before Corki items
+Draven,Ashe,2,Slows and range disrupt axe catches
+Draven,Varus,2,Outranges him and Chain of Corruption stops axe fights
+Ezreal,Sivir,2,Fast waves block Mystic Shot and Spell Shield denies poke
+Ezreal,Draven,2,Direct trade damage dominates before Ezreal's items
+Jhin,Lucian,2,Fast all-in trades punish his four-shot reload
+Jhin,Sivir,2,Spell Shield blocks W root and she outpushes his slow clear
+Jhin,Samira,2,Blade Whirl destroys Whisper and Curtain Call shots
+Jinx,Draven,3,Early trade damage punishes a slow immobile scaler
+Jinx,Lucian,2,Dash burst trades beat her weak early lane
+Jinx,Nocturne,3,Paranoia dives a carry with no dash
+Jinx,Vi,2,Targeted ultimate locks her in place through peel
+Jinx,Camille,3,Hextech Ultimatum isolates an immobile carry
+Kaisa,Caitlyn,2,Superior range denies her short-range lane trades
+Kaisa,Draven,2,Stronger early autos beat her before evolutions
+Kaisa,Ashe,1,Range and slows keep her from plasma trades
+Kalista,Ashe,2,Attack slows and range make her hop spacing much harder
+Kalista,Varus,1,Outranges her and roots interrupt hopping
+Kalista,Malphite,2,Attack-speed slow cripples her hops and spear stacking
+KogMaw,Draven,3,Early kill pressure punishes an immobile scaler
+KogMaw,Lucian,2,Dash burst wins lane before Kog'Maw items
+KogMaw,Nocturne,3,Paranoia gets onto a carry with no escape
+KogMaw,Zed,2,Death Mark kills an immobile carry before sustained DPS matters
+Lucian,Caitlyn,2,Outranges him and traps limit his dash trades
+MissFortune,Sivir,2,Spell Shield denies E or an ultimate wave and she clears better
+MissFortune,Samira,2,Blade Whirl destroys Bullet Time projectiles in the opening
+MissFortune,Yasuo,2,Wind Wall cancels most of Bullet Time
+Nilah,Caitlyn,2,Traps and range deny a melee bot laner access
+Nilah,Draven,2,Early burst punishes her walk-up to last hits
+Samira,Poppy,3,Steadfast Presence denies Wild Rush and Keeper's Verdict stops her ult
+Samira,Janna,2,Tornado and Monsoon interrupt Inferno Trigger
+Samira,Caitlyn,1,Range and traps make her melee entry difficult
+Senna,Tristana,2,Rocket Jump burst reaches a fragile slow-firing carry
+Senna,Draven,2,High early damage punishes a slow attack animation
+Sivir,Draven,2,Stronger direct trades beat her early wave-clear lane
+Smolder,Draven,3,Early bully denies safe Q stacking
+Smolder,Lucian,3,Short dash burst punishes his weak early trades
+Smolder,Caitlyn,2,Range pressure denies stacks and takes plates
+Smolder,Nocturne,2,Paranoia catches a fragile scaler even after his flight
+Tristana,Draven,1,Wins direct early trades when Rocket Jump is down
+Tristana,Poppy,2,Steadfast Presence blocks Rocket Jump
+Twitch,Draven,2,Strong early trades and all-ins punish his weak lane
+Twitch,Caitlyn,2,Range and plates punish his short early range
+Twitch,LeeSin,2,Tempest reveals stealth and early ganks punish weak lanes
+Varus,Samira,2,Blade Whirl destroys arrows and his ultimate
+Varus,Nocturne,2,Spell shield blocks Chain of Corruption on the dive
+Varus,Vi,2,Unstoppable targeted ultimate ignores his root peel
+Varus,Sivir,1,Spell Shield negates Chain of Corruption or a charged arrow
+Vayne,Caitlyn,3,Large range advantage denies her early farm
+Vayne,Draven,3,Early axe damage beats her weak lane before items
+Vayne,Ashe,2,Range and slows punish her short range early
+Xayah,Caitlyn,2,Outranges her and pokes from beyond feather setups
+Xayah,Ashe,1,Longer range and arrow threat limit her setup lane
+Yunara,Draven,2,Early trade damage punishes a carry who needs items
+Yunara,Lucian,2,Burst dash trades win before Yunara's scaling kicks in
+Yunara,Nocturne,2,Paranoia dives a carry with limited escape outside her ultimate
+Zeri,Caitlyn,2,Range advantage and traps limit her short-range approach
+Zeri,Draven,2,Wins early trades before Zeri gets items
+Ziggs,Sivir,1,Matches wave clear and Spell Shield blocks a key bomb
+Ziggs,Samira,2,Blade Whirl destroys bomb projectiles as she dives him
+Alistar,Morgana,2,Black Shield blocks Pulverize and Headbutt CC
+Alistar,Janna,2,Tornado and Monsoon interrupt or reset his combo
+Alistar,Poppy,2,Steadfast Presence stops Headbutt dash
+Blitzcrank,Morgana,3,Black Shield blocks Rocket Grab displacement
+Blitzcrank,Leona,2,"Wants close combat, so a grab delivers her engage"
+Blitzcrank,Alistar,2,A grab puts his own combo onto the backline
+Bard,Leona,1,Direct all-ins beat him when he plays aggressively or roams
+Brand,Leona,2,Zenith Blade reaches an immobile mage and starts all-ins
+Brand,Blitzcrank,2,Rocket Grab punishes a mage with no escape
+Braum,Karma,2,Poke and shields wear him down before he can stack passive
+Braum,Zyra,2,Plants and area poke avoid his one-direction shield
+Janna,Karma,2,Mantra poke and shield pressure beat her passive lane
+Janna,Lux,1,Longer range poke punishes her slow lane without sustain
+Karma,Blitzcrank,2,A hook punishes a squishy enchanter who steps up to poke
+Karma,Nautilus,2,Hard engage bursts her before shields matter
+Leona,Morgana,3,Black Shield negates her entire CC chain on one target
+Leona,Janna,2,Tornado stops Zenith Blade follow-up and Monsoon resets the dive
+Leona,Poppy,2,Steadfast Presence interrupts Zenith Blade's dash
+Leona,Braum,2,Winter's Bite and shield turn her engage into a counter-fight
+Lulu,Blitzcrank,2,Grab catches her or her carry before she can react
+Lulu,Nautilus,2,Early hard engage breaks short-range enchanter lanes
+Lux,Nautilus,2,Hook and point-and-click ult reach an immobile mage
+Lux,Blitzcrank,2,Rocket Grab punishes a mage without a dash
+Maokai,Morgana,2,Black Shield blocks Twisted Advance and Nature's Grasp roots
+Maokai,Poppy,2,Steadfast Presence interrupts Twisted Advance
+Milio,Blitzcrank,2,Grab punishes a squishy enchanter with no dash
+Milio,Nautilus,2,Fast lockdown kills through small early shields
+Morgana,Karma,2,Shield and mantra poke out-trade her slow single skillshot
+Morgana,Zyra,2,Plants and poke outrange her and pressure her cooldowns
+Nami,Blitzcrank,2,Grab punishes a squishy enchanter before bubble lands
+Nami,Leona,2,Fast all-in stuns outpace the slow bubble
+Nautilus,Morgana,3,"Black Shield blocks hook displacement, root and ultimate"
+Nautilus,Janna,2,Disengage tools separate his engage from follow-up
+Nautilus,Braum,2,Shield blocks Dredge Line and he counter-engages
+Pyke,Leona,2,Tanky lockdown punishes a squishy melee assassin
+Pyke,Nautilus,2,Point-and-click lockdown and health beat his ambushes
+Pyke,Taric,2,"Armour, stun and invulnerability deny execute resets"
+Rakan,Poppy,3,Steadfast Presence stops Grand Entrance and Battle Dance
+Rakan,Morgana,2,Black Shield blocks charm and knock-up on a key target
+Rakan,Janna,2,Tornado and Monsoon push him off after a fast entry
+Rell,Poppy,2,Steadfast Presence interrupts Crash Down's leap
+Rell,Janna,2,Monsoon pushes enemies out of Magnet Storm
+Rell,Morgana,2,Black Shield blocks Crash Down knock-up on a carry
+Renata,Zyra,2,Range and plants punish her slow skillshots in lane
+Renata,Caitlyn,1,Range advantage limits her handshake and Bailout trades
+Seraphine,Blitzcrank,2,Hook punishes an immobile scaler with a weak early lane
+Seraphine,Nautilus,2,Hard engage bursts her before she scales
+Sona,Leona,3,Early all-ins kill the squishiest low-CC lane supports
+Sona,Blitzcrank,3,One Rocket Grab usually kills an immobile early Sona
+Soraka,Blitzcrank,3,Grab reaches her behind the carry before heals matter
+Soraka,Nautilus,2,Chain CC kills through early healing
+Soraka,Pyke,2,Execute ignores a slow heal-up pattern and hook finds her
+Taric,Karma,2,Range and disengage speed wear down a short-range melee
+Taric,Lulu,2,Polymorph and range disrupt his short stun setup
+Thresh,Morgana,2,Black Shield blocks Death Sentence and Flay
+Thresh,Leona,2,Direct all-in beats him if she goes first after a missed hook
+Velkoz,Nautilus,2,Engage interrupts his channelled ultimate and he has no dash
+Velkoz,Blitzcrank,2,Grab punishes a mage with no escape
+Velkoz,Pyke,2,Stealth hook and dash reach an immobile caster
+Yuumi,Leona,2,Early all-in kills her host before scaling heals matter
+Yuumi,Nautilus,2,Point-and-click ultimate catches her host reliably
+Yuumi,Blitzcrank,2,Grabs the host and forces two-versus-one style early fights
+Zilean,Blitzcrank,2,Hook and burst kill him before level 6 revive
+Zilean,Nautilus,2,Early point-and-click lockdown punishes a squishy support
+Zyra,Blitzcrank,2,Grab punishes an immobile mage with fragile early health
+Zyra,Leona,2,Zenith Blade goes through plants onto a squishy mage
+Neeko,Morgana,2,Black Shield blocks Tangle-Barbs and Pop Blossom stun
+Renekton,Poppy,1,Steadfast Presence stops Slice and Dice and her shield eats trades
+Swain,Cassiopeia,2,Miasma and Twin Fang DPS out-trade his drain in extended fights
+Swain,Olaf,1,Ragnarok ignores Nevermove and he runs down an immobile battle mage
