@@ -33,12 +33,33 @@ the suggestions, and you can let the app draft as that opponent.
 
 **Docker** (PostgreSQL included): `docker compose up --build`, then open http://localhost:8000.
 
-**Without Docker** (Python 3.12+, Node 22+; uses SQLite, no setup):
+**Windows without Docker** (Python 3.12+ and Node 22+): double-click `start.cmd`, or run `.\start.cmd`, then open
+http://localhost:8000. It installs what is missing on the first run and uses SQLite.
+
+<details><summary>The same by hand in PowerShell, with live reload</summary>
+
+```powershell
+# window 1
+cd backend
+py -m venv .venv
+.venv\Scripts\python -m pip install -e ".[dev,llm]"
+.venv\Scripts\python -m uvicorn app.main:app --reload
+
+# window 2
+cd frontend
+npm.cmd install
+npm.cmd run dev                                         # http://localhost:5173
+```
+
+These commands avoid activation scripts, which PowerShell blocks by default.
+</details>
+
+**macOS or Linux without Docker** (Python 3.12+, Node 22+; uses SQLite):
 
 ```bash
 # terminal 1
 cd backend
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,llm]"
 uvicorn app.main:app --reload
 

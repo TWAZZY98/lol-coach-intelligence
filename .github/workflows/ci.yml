@@ -37,3 +37,22 @@ jobs:
           curl --fail --silent localhost:8000/draft | grep --quiet 'id="root"'
       - if: failure()
         run: docker compose logs
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: .\start.cmd --install-only
+      - run: .venv\Scripts\python -m pytest
+        working-directory: backend
+      - run: npm.cmd test
+        working-directory: frontend
+      - name: start.cmd serves the app
+        run: |
+          Start-Process -FilePath .\start.cmd -ArgumentList '--run' -RedirectStandardOutput out.log -RedirectStandardError err.log
+          curl.exe --fail --silent --retry 60 --retry-all-errors --retry-delay 2 http://localhost:8000/api/v1/health
+          $ok = (curl.exe --silent http://localhost:8000/api/v1/teams | Out-String).Contains('sample-cinder-jackals') -and (curl.exe --silent http://localhost:8000/draft | Out-String).Contains('id="root"')
+          if (-not $ok) { Get-Content out.log, err.log; exit 1 }
