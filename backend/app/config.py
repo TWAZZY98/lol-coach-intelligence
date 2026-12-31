@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     grid_data_dir: Path | None = Field(None, validation_alias=AliasChoices("LCI_GRID_DATA_DIR", "STL_DATA_DIR"))
     anthropic_api_key: SecretStr | None = None
     llm_model: str = "claude-sonnet-5-6"
+    # For a copy that anyone can open: sample teams only, and no imports.
+    public_demo: bool = False
     static_dir: Path | None = None  # built frontend, served by the API in the container
 
     @field_validator("grid_data_dir", mode="before")

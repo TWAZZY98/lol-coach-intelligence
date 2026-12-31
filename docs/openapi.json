@@ -1582,11 +1582,7 @@
       "content": {
        "application/json": {
         "schema": {
-         "additionalProperties": {
-          "type": "string"
-         },
-         "type": "object",
-         "title": "Response Health Api V1 Health Get"
+         "$ref": "#/components/schemas/Health"
         }
        }
       }
@@ -2741,6 +2737,24 @@
     },
     "type": "object",
     "title": "HTTPValidationError"
+   },
+   "Health": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "public_demo": {
+      "type": "boolean",
+      "title": "Public Demo"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "public_demo"
+    ],
+    "title": "Health"
    },
    "ImportResult": {
     "properties": {

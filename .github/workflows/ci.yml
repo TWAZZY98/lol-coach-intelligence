@@ -37,6 +37,16 @@ jobs:
           curl --fail --silent localhost:8000/draft | grep --quiet 'id="root"'
       - if: failure()
         run: docker compose logs
+      - name: The public demo starts empty, shows sample teams, refuses imports and fits in 512 MB
+        run: |
+          docker compose down --volumes
+          docker compose -f docker-compose.demo.yml up --build --detach
+          curl --fail --silent --retry 30 --retry-all-errors --retry-delay 2 127.0.0.1:8090/api/v1/health | grep '"public_demo":true'
+          curl --fail --silent 127.0.0.1:8090/api/v1/teams | grep --quiet sample-cinder-jackals
+          curl --fail --silent 127.0.0.1:8090/api/v1/teams/sample-cinder-jackals/profile > /dev/null
+          curl --fail --silent 127.0.0.1:8090/api/v1/teams/clusters?sample=true > /dev/null
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' -F file=@README.md 127.0.0.1:8090/api/v1/imports/file)" = 403
+          docker stats --no-stream
   windows:
     runs-on: windows-latest
     steps:

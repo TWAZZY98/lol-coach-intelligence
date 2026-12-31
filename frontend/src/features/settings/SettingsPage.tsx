@@ -7,7 +7,7 @@ import { Button, ErrorState, Loading, Page, Panel } from '@/components/ui'
 import { formatTimestamp, plural } from '../scouting/format'
 import { SourceList } from '../scouting/ImportArea'
 import { ConfirmButton, FailureNote, TextLink } from '../scouting/parts'
-import { loadSample, useDatasets, useDeleteDataset, useImport } from '../scouting/queries'
+import { loadSample, useDatasets, useDeleteDataset, useImport, usePublicDemo } from '../scouting/queries'
 
 const LINE = 'grid grid-cols-[150px_1fr] gap-4 border-b border-line/60 px-3.5 py-2.5 text-[13px] last:border-0'
 
@@ -44,6 +44,7 @@ function SampleData() {
   const datasets = useDatasets()
   const load = useImport<void>(loadSample)
   const remove = useDeleteDataset()
+  const demo = usePublicDemo()
   const sample = datasets.data?.find((d) => d.is_sample)
   return (
     <Panel title="Sample data">
@@ -52,7 +53,7 @@ function SampleData() {
           <p className="text-ink-2">Six invented teams in an invented league. They are never mixed with your own teams.</p>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="num font-medium">{sample ? `Loaded, ${plural(sample.matches, 'match', 'matches')}` : 'Not loaded'}</p>
-            {sample ? <ConfirmButton label="Remove sample data" confirm="Remove" question="Remove the sample teams and their reports?" pending={remove.isPending} onConfirm={() => remove.mutate(sample.id)} />
+            {demo ? null : sample ? <ConfirmButton label="Remove sample data" confirm="Remove" question="Remove the sample teams and their reports?" pending={remove.isPending} onConfirm={() => remove.mutate(sample.id)} />
               : <Button disabled={load.isPending} onClick={() => load.mutate()}>{load.isPending ? 'Loading' : 'Load sample data'}</Button>}
           </div>
           <FailureNote error={load.error ?? remove.error} />
@@ -64,6 +65,7 @@ function SampleData() {
 
 export function SettingsPage() {
   const { data } = useChampions()
+  const demo = usePublicDemo()
   return (
     <Page title="Settings" lead="Champion data, match sources and how to read the numbers.">
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
@@ -80,10 +82,10 @@ export function SettingsPage() {
           </Panel>
         </div>
         <div className="space-y-4">
-          <Panel title="Match data sources" flush actions={<TextLink to="/scouting?view=data" className="text-[13px]">Import matches</TextLink>}>
+          {!demo && <Panel title="Match data sources" flush actions={<TextLink to="/scouting?view=data" className="text-[13px]">Import matches</TextLink>}>
             <SourceList />
             <p className="border-t border-line px-3.5 py-2.5 text-[13px] text-ink-2">Keys are set as environment variables on the server. They are never entered or shown here.</p>
-          </Panel>
+          </Panel>}
           <Panel title="Legal">
             <p className="text-[13px] text-ink-2">LoL Coach Intelligence isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
           </Panel>

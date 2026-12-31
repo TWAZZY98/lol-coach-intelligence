@@ -8,7 +8,7 @@ import { formatTimestamp, plural } from './format'
 import { ImportResultView } from './ImportResultView'
 import { ManualMatchForm } from './ManualMatchForm'
 import { ConfirmButton, FailureNote, TD, TH } from './parts'
-import { useDatasets, useDeleteDataset, useGridFolder, useImport, useSources } from './queries'
+import { useDatasets, useDeleteDataset, useGridFolder, useImport, usePublicDemo, useSources } from './queries'
 
 const METHODS = [['file', 'File'], ['manual', 'Manual entry'], ['grid', 'GRID'], ['riot', 'Riot ID']] as const
 const STATUS = { ready: ['good', 'Ready'], needs_key: ['warn', 'Needs a key'], needs_folder: ['warn', 'Needs the data folder'] } as const
@@ -167,6 +167,7 @@ export function SourceList() {
 export function DatasetTable() {
   const datasets = useDatasets()
   const remove = useDeleteDataset()
+  const demo = usePublicDemo()
   if (datasets.isPending) return <Loading />
   if (datasets.isError) return <ErrorState error={datasets.error} retry={() => void datasets.refetch()} />
   if (!datasets.data.length) return <Empty>No match data yet. Import a file or enter a match.</Empty>
@@ -187,15 +188,15 @@ export function DatasetTable() {
                 <td className={`${TD} num text-right`}>{d.matches}</td>
                 <td className={`${TD} num whitespace-nowrap text-ink-2`}>{formatTimestamp(d.imported_at)}</td>
                 <td className={`${TD} text-right`}>
-                  <ConfirmButton label={<><Trash2 className="size-3.5" aria-hidden />Delete</>} pending={remove.isPending}
-                    question={`Delete ${plural(d.matches, 'match', 'matches')}?`} onConfirm={() => remove.mutate(d.id)} />
+                  {!demo && <ConfirmButton label={<><Trash2 className="size-3.5" aria-hidden />Delete</>} pending={remove.isPending}
+                    question={`Delete ${plural(d.matches, 'match', 'matches')}?`} onConfirm={() => remove.mutate(d.id)} />}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="border-t border-line px-3.5 py-2 text-xs text-ink-3">Deleting a dataset also deletes teams that have no other matches, and their reports.</p>
+      {!demo && <p className="border-t border-line px-3.5 py-2 text-xs text-ink-3">Deleting a dataset also deletes teams that have no other matches, and their reports.</p>}
     </>
   )
 }
@@ -203,11 +204,12 @@ export function DatasetTable() {
 export function ImportArea() {
   const [method, setMethod] = useState<(typeof METHODS)[number][0]>('file')
   const sources = useSources()
+  const demo = usePublicDemo()
   const riot = sources.data?.find((s) => s.key === 'riot')
   return (
     <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
       <div className="space-y-4 lg:col-span-8">
-        <Panel title="Add matches" actions={
+        {demo ? <Panel title="Add matches"><p className="text-[13px] text-ink-2">This public demo shows invented sample teams only, so imports are switched off. Run the app on your own computer to import JSON, CSV, Oracle's Elixir or GRID files.</p></Panel> : <Panel title="Add matches" actions={
           <div role="group" aria-label="Import method" className="flex gap-1">
             {METHODS.map(([key, label]) => (
               <button key={key} type="button" aria-pressed={method === key} onClick={() => setMethod(key)}
@@ -219,10 +221,10 @@ export function ImportArea() {
           {method === 'manual' && <ManualImport />}
           {method === 'grid' && <GridImport />}
           {method === 'riot' && (sources.isPending ? <Loading /> : <RiotImport ready={riot?.status === 'ready'} detail={riot?.detail} />)}
-        </Panel>
+        </Panel>}
         <Panel title="Datasets" flush><DatasetTable /></Panel>
       </div>
-      <Panel title="Data sources" flush className="lg:col-span-4"><SourceList /></Panel>
+      {!demo && <Panel title="Data sources" flush className="lg:col-span-4"><SourceList /></Panel>}
     </div>
   )
 }

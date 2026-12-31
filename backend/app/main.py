@@ -6,6 +6,7 @@ from fastapi import APIRouter, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 from sqlalchemy import func, select
 
 from app import models
@@ -16,9 +17,15 @@ from app.config import settings
 from app.db import SessionLocal, create_tables
 from app.draft.router import router as draft_router
 from app.ingest.router import router as ingest_router
-from app.ingest.service import ensure_sample
+from app.ingest.service import ensure_sample, require_sample_only
 from app.macro.router import router as macro_router
 from app.scouting.router import router as scouting_router
+
+
+class Health(BaseModel):
+    status: str
+    public_demo: bool
+
 
 log = logging.getLogger("lci")
 API = "/api/v1"
@@ -28,12 +35,14 @@ API = "/api/v1"
 async def lifespan(_: FastAPI):
     create_tables()
     with SessionLocal() as db:
+        if settings.public_demo:
+            require_sample_only(db)
         if settings.sync_champions_on_start and not db.scalar(select(func.count()).select_from(models.RiotChampion)):
             try:
                 sync_champions(db)
             except DomainError as e:
                 log.warning("Starting without Riot data: %s", e.message)
-        if settings.load_sample_on_start:
+        if settings.load_sample_on_start or settings.public_demo:
             ensure_sample(db)
     yield
 
@@ -54,8 +63,8 @@ for module in (champions_router, draft_router, ingest_router, macro_router, scou
 
 
 @api.get("/health", tags=["system"])
-def health() -> dict[str, str]:
-    return {"status": "ok"}
+def health() -> Health:
+    return Health(status="ok", public_demo=settings.public_demo)
 
 
 app.include_router(api)
