@@ -4,7 +4,7 @@ import { plural } from './format'
 import { TextLink } from './parts'
 
 /** What an import did: counts first, then every rejected match with its reason. */
-export function ImportResultView({ result }: { result: ImportResult }) {
+export function ImportResultView({ result, hint = 'Correct these in the file and upload it again. Matches already stored are skipped.' }: { result: ImportResult; hint?: string }) {
   const Icon = result.imported ? CheckCircle2 : Info
   return (
     <div role="status" className="rounded-md border border-line bg-page p-3.5">
@@ -18,7 +18,7 @@ export function ImportResultView({ result }: { result: ImportResult }) {
       </p>
       {result.issues.length > 0 && (
         <div className="mt-3">
-          <p className="text-[13px] text-ink-2">Correct these in the file and upload it again. Matches already stored are skipped.</p>
+          <p className="text-[13px] text-ink-2">{hint}</p>
           <div className="mt-2 max-h-72 overflow-y-auto rounded-sm border border-line">
             <table className="w-full text-[13px]">
               <caption className="sr-only">Rejected matches</caption>

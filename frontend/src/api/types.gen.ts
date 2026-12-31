@@ -387,6 +387,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/imports/grid": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Grid Folder */
+        get: operations["get_grid_folder_api_v1_imports_grid_get"];
+        put?: never;
+        /** Import Grid */
+        post: operations["import_grid_api_v1_imports_grid_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/imports/manual": {
         parameters: {
             query?: never;
@@ -904,6 +922,28 @@ export interface components {
             notes: string;
             /** Unavailable */
             unavailable: components["schemas"]["Unavailable"][];
+        };
+        /** GridEvent */
+        GridEvent: {
+            /** Name */
+            name: string;
+            /** Series */
+            series: number;
+        };
+        /**
+         * GridFolder
+         * @description The local clone of the hackathon data. `events` is empty when it was not found.
+         */
+        GridFolder: {
+            /** Found */
+            found: boolean;
+            /** Events */
+            events: components["schemas"]["GridEvent"][];
+        };
+        /** GridImportRequest */
+        GridImportRequest: {
+            /** Event */
+            event: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -1491,7 +1531,7 @@ export interface components {
             name: string;
             /**
              * Status
-             * @description ready | needs_key | not_available
+             * @description ready | needs_key | needs_folder
              */
             status: string;
             /** Detail */
@@ -2422,6 +2462,59 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["RiotImportRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_grid_folder_api_v1_imports_grid_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GridFolder"];
+                };
+            };
+        };
+    };
+    import_grid_api_v1_imports_grid_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GridImportRequest"];
             };
         };
         responses: {

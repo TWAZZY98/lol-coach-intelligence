@@ -23,7 +23,7 @@ the suggestions, and you can let the app draft as that opponent.
 - Twelve visible scoring components per team, lane matchups, power curve and findings
 - Pick and ban suggestions with a weighted breakdown, reasons, warnings and side-by-side comparison
 - Fearless pool view: what is left per role, and which of the opponent's known picks are gone
-- Imports: Oracle's Elixir CSV, own CSV or JSON, manual entry, Riot ID (with an API key)
+- Imports: official GRID hackathon files ([how](docs/DATA_IMPORT.md#grid)), Oracle's Elixir CSV, own CSV or JSON, manual entry, Riot ID (with an API key)
 - Team profiles with sample sizes and confidence intervals, playing-style classification and clustering
 - Scouting reports that separate observations, hypotheses and recommendations
 
@@ -134,7 +134,8 @@ After changing an API model: `python -m app.export_openapi` in `backend`, then `
 
 ## Limits
 
-- GRID is not connected; it needs a licence. Match detail is limited to what the imported files contain.
+- GRID match files carry no positions, so roles are worked out from the champions and sometimes stay unknown.
+- The GRID hackathon data may not be redistributed. A public copy of this app must run on the sample teams.
 - Riot's API gives solo queue and custom games, not professional matches.
 - Suggestions do not know your own players' champion pools yet.
 - Ratings do not follow balance patches by themselves.

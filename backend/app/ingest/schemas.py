@@ -94,9 +94,25 @@ class DatasetInfo(BaseModel):
 class SourceInfo(BaseModel):
     key: str
     name: str
-    status: str = Field(description="ready | needs_key | not_available")
+    status: str = Field(description="ready | needs_key | needs_folder")
     detail: str
     accepts: list[str] = Field(default_factory=list, description="file extensions for upload sources")
+
+
+class GridEvent(BaseModel):
+    name: str
+    series: int
+
+
+class GridFolder(BaseModel):
+    """The local clone of the hackathon data. `events` is empty when it was not found."""
+
+    found: bool
+    events: list[GridEvent]
+
+
+class GridImportRequest(BaseModel):
+    event: str = Field(max_length=200)
 
 
 class RiotImportRequest(BaseModel):

@@ -1141,6 +1141,66 @@
     }
    }
   },
+  "/api/v1/imports/grid": {
+   "get": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Get Grid Folder",
+    "operationId": "get_grid_folder_api_v1_imports_grid_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GridFolder"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Import Grid",
+    "operationId": "import_grid_api_v1_imports_grid_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GridImportRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/imports/manual": {
    "post": {
     "tags": [
@@ -2614,6 +2674,60 @@
      "unavailable"
     ],
     "title": "GameState"
+   },
+   "GridEvent": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "series": {
+      "type": "integer",
+      "title": "Series"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "series"
+    ],
+    "title": "GridEvent"
+   },
+   "GridFolder": {
+    "properties": {
+     "found": {
+      "type": "boolean",
+      "title": "Found"
+     },
+     "events": {
+      "items": {
+       "$ref": "#/components/schemas/GridEvent"
+      },
+      "type": "array",
+      "title": "Events"
+     }
+    },
+    "type": "object",
+    "required": [
+     "found",
+     "events"
+    ],
+    "title": "GridFolder",
+    "description": "The local clone of the hackathon data. `events` is empty when it was not found."
+   },
+   "GridImportRequest": {
+    "properties": {
+     "event": {
+      "type": "string",
+      "maxLength": 200,
+      "title": "Event"
+     }
+    },
+    "type": "object",
+    "required": [
+     "event"
+    ],
+    "title": "GridImportRequest"
    },
    "HTTPValidationError": {
     "properties": {
@@ -4323,7 +4437,7 @@
      "status": {
       "type": "string",
       "title": "Status",
-      "description": "ready | needs_key | not_available"
+      "description": "ready | needs_key | needs_folder"
      },
      "detail": {
       "type": "string",

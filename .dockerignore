@@ -5,3 +5,9 @@
 **/dist
 .git
 .env
+**/stl-hackathon-2026-grid-starter
+**/*.zst
+**/*.jsonl
+**/*.parquet
+**/*.sqlite
+**/*.duckdb

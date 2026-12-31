@@ -1,5 +1,6 @@
 import io
 import json
+from pathlib import Path
 
 import httpx
 import pytest
@@ -453,8 +454,9 @@ def test_sample_file_matches_its_generator_and_honours_fearless():
 
 def test_sources_report_what_is_missing(client, monkeypatch):
     monkeypatch.setattr(service.settings, "riot_api_key", None)
+    monkeypatch.setattr(service.settings, "grid_data_dir", Path("/nowhere"))
     status = {source["key"]: source["status"] for source in client.get("/sources").json()}
-    assert status["riot"] == "needs_key" and status["grid"] == "not_available" and status["csv"] == "ready"
+    assert status["riot"] == "needs_key" and status["grid"] == "needs_folder" and status["csv"] == "ready"
     response = client.post("/imports/riot", json={"game_name": "Ann", "tag_line": "EUW"})
     assert (response.status_code, response.json()["code"]) == (409, "riot_key_missing")
 

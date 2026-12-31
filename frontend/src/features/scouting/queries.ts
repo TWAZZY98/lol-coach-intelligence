@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { api } from '@/api/client'
+import { api, type Schemas } from '@/api/client'
 import type {
   ClusterResult, DatasetInfo, ImportResult, ReportSummary, ScoutingReport, SeriesSummary, SourceInfo, TeamProfile, TeamSummary,
 } from '@/api/types'
@@ -49,6 +49,8 @@ export const useSeriesList = () => useQuery({
 
 export const useSources = () => useQuery({ queryKey: ['sources'], queryFn: () => api.get<SourceInfo[]>('/sources') })
 export const useDatasets = () => useQuery({ queryKey: ['datasets'], queryFn: () => api.get<DatasetInfo[]>('/datasets') })
+
+export const useGridFolder = () => useQuery({ queryKey: ['grid'], queryFn: () => api.get<Schemas['GridFolder']>('/imports/grid'), staleTime: 0 })
 
 export function useSaveTeam() {
   const client = useQueryClient()

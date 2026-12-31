@@ -38,7 +38,7 @@ can be replaced without touching the other.
 
 | Risk | Handling |
 |---|---|
-| No professional telemetry | Everything works from CSV/JSON imports and a labelled sample dataset; GRID is an adapter stub |
+| No professional telemetry | Everything works from CSV/JSON imports, the GRID hackathon files and a labelled sample dataset |
 | Curated ratings are opinions | Marked as curated in the UI, held in one reviewable file, new champions are flagged as unrated |
 | Data Dragon unreachable | Bundled curated catalogue still works; portraits fall back to initials |
 | Small samples | Confidence intervals, small-sample flags and shrinkage in opponent scoring |

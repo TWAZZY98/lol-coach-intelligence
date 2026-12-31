@@ -8,11 +8,11 @@ import { formatTimestamp, plural } from './format'
 import { ImportResultView } from './ImportResultView'
 import { ManualMatchForm } from './ManualMatchForm'
 import { ConfirmButton, FailureNote, TD, TH } from './parts'
-import { useDatasets, useDeleteDataset, useImport, useSources } from './queries'
+import { useDatasets, useDeleteDataset, useGridFolder, useImport, useSources } from './queries'
 
-const METHODS = [['file', 'File'], ['manual', 'Manual entry'], ['riot', 'Riot ID']] as const
-const STATUS = { ready: ['good', 'Ready'], needs_key: ['warn', 'Needs a key'], not_available: ['neutral', 'Not available'] } as const
-const SOURCE_NAME: Record<string, string> = { json: 'JSON', csv: 'Simple CSV', oracles_elixir: "Oracle's Elixir", manual: 'Manual entry', riot: 'Riot API', sample: 'Sample' }
+const METHODS = [['file', 'File'], ['manual', 'Manual entry'], ['grid', 'GRID'], ['riot', 'Riot ID']] as const
+const STATUS = { ready: ['good', 'Ready'], needs_key: ['warn', 'Needs a key'], needs_folder: ['warn', 'Needs the data folder'] } as const
+const SOURCE_NAME: Record<string, string> = { json: 'JSON', csv: 'Simple CSV', oracles_elixir: "Oracle's Elixir", manual: 'Manual entry', riot: 'Riot API', grid: 'GRID', sample: 'Sample' }
 
 const size = (bytes: number) => bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`
 
@@ -35,8 +35,8 @@ function FileImport() {
         className={clsx('flex cursor-pointer flex-col items-center gap-1.5 rounded-md border border-dashed px-4 py-7 text-center focus-within:border-ink hover:border-ink-3', over ? 'border-ink bg-raised' : 'border-line-strong bg-page')}>
         <FileUp className="size-5 text-ink-3" aria-hidden />
         <span className="font-medium">{file ? file.name : 'Choose a file or drop it here'}</span>
-        <span className="text-[13px] text-ink-3">{file ? `${size(file.size)}. Click to choose another.` : "JSON, simple CSV or an Oracle's Elixir CSV, up to 200 MB. The format is detected."}</span>
-        <input type="file" accept=".json,.csv" className="sr-only" aria-label="Match file" onChange={(e) => { choose(e.target.files?.[0]); e.target.value = '' }} />
+        <span className="text-[13px] text-ink-3">{file ? `${size(file.size)}. Click to choose another.` : "JSON, simple CSV, Oracle's Elixir CSV or a GRID .jsonl.zst file, up to 200 MB. The format is detected."}</span>
+        <input type="file" accept=".json,.csv,.jsonl,.zst" className="sr-only" aria-label="Match file" onChange={(e) => { choose(e.target.files?.[0]); e.target.value = '' }} />
       </label>
       <div className="flex flex-wrap items-end gap-3">
         <div className="min-w-56 flex-1"><Field label="Name (optional)"><Input value={name} maxLength={160} placeholder={file?.name ?? 'Spring split scrims'} onChange={(e) => setName(e.target.value)} /></Field></div>
@@ -87,6 +87,60 @@ function RiotImport({ ready, detail }: { ready: boolean; detail?: string }) {
       </div>
       <FailureNote error={load.error} />
       {load.data && <ImportResultView result={load.data} />}
+    </form>
+  )
+}
+
+const ALL = '*'
+const CLONE = `git clone --filter=blob:none --sparse https://github.com/cloud9esports/stl-hackathon-2026-grid-starter.git
+cd stl-hackathon-2026-grid-starter
+git sparse-checkout set lol meta`
+
+function GridImport() {
+  const folder = useGridFolder()
+  const [event, setEvent] = useState('')
+  const [step, setStep] = useState('')
+  // One request per event, so a long import shows where it is and keeps what is finished.
+  const load = useImport<string[]>(async (events) => {
+    const total: ImportResult = { dataset_id: '', dataset_name: '', source: 'grid', is_sample: false, imported: 0, duplicates: 0, rejected: 0, issues: [] }
+    for (const [i, name] of events.entries()) {
+      setStep(events.length > 1 ? `Importing ${i + 1} of ${events.length}: ${name}` : `Importing ${name}`)
+      const one = await api.post<ImportResult>('/imports/grid', { event: name })
+      total.dataset_name = events.length > 1 ? `${events.length} GRID datasets` : one.dataset_name
+      total.imported += one.imported
+      total.duplicates += one.duplicates
+      total.rejected += one.rejected
+      total.issues.push(...one.issues)
+    }
+    return total
+  })
+  if (folder.isPending) return <Loading />
+  if (folder.isError) return <ErrorState error={folder.error} retry={() => void folder.refetch()} />
+  if (!folder.data.found) return (
+    <div className="space-y-3 text-[13px] text-ink-2">
+      <p>Cloud9 publishes official GRID match files for the hackathon. No key is needed. In a terminal, go to the folder that contains this project, so the data lands next to it and not inside it, and run:</p>
+      <pre className="overflow-x-auto rounded-md border border-line bg-page p-3 text-xs text-ink">{CLONE}</pre>
+      <p>The League of Legends part is about 360 MB. The data is licensed for the hackathon only and must not be shared or committed.</p>
+      <Button onClick={() => void folder.refetch()} disabled={folder.isFetching}>Look for the folder again</Button>
+    </div>
+  )
+  const names = folder.data.events.map((e) => e.name)
+  const submit = (e: FormEvent) => { e.preventDefault(); if (event) load.mutate(event === ALL ? names : [event]) }
+  return (
+    <form onSubmit={submit} className="space-y-3">
+      <p className="text-[13px] text-ink-2">Official matches from the hackathon data folder. GRID does not record positions, so roles are worked out from the champions.</p>
+      <div className="flex flex-wrap items-end gap-3">
+        <Field label="Event"><Select value={event} disabled={load.isPending} onChange={(e) => { setEvent(e.target.value); load.reset() }}>
+          <option value="">Choose an event</option>
+          <option value={ALL}>All {names.length} events (takes a few minutes)</option>
+          {folder.data.events.map((e) => <option key={e.name} value={e.name}>{e.name} ({e.series} series)</option>)}
+        </Select></Field>
+        <Button type="submit" variant="primary" disabled={!event || load.isPending}>{load.isPending ? 'Importing' : 'Import matches'}</Button>
+      </div>
+      {load.isPending && <p role="status" className="text-[13px] text-ink-2">{step}. Keep this page open.</p>}
+      <FailureNote error={load.error} />
+      {load.data && <ImportResultView result={load.data} hint="These games are left out because the data itself is incomplete or marked invalid." />}
+      <p className="text-xs text-ink-3">Licensed for the hackathon only. Do not show this data on a public website.</p>
     </form>
   )
 }
@@ -163,6 +217,7 @@ export function ImportArea() {
         }>
           {method === 'file' && <FileImport />}
           {method === 'manual' && <ManualImport />}
+          {method === 'grid' && <GridImport />}
           {method === 'riot' && (sources.isPending ? <Loading /> : <RiotImport ready={riot?.status === 'ready'} detail={riot?.detail} />)}
         </Panel>
         <Panel title="Datasets" flush><DatasetTable /></Panel>

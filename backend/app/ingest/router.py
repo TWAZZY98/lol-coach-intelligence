@@ -5,7 +5,15 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.ingest import service
-from app.ingest.schemas import DatasetInfo, ImportResult, MatchRecord, RiotImportRequest, SourceInfo
+from app.ingest.schemas import (
+    DatasetInfo,
+    GridFolder,
+    GridImportRequest,
+    ImportResult,
+    MatchRecord,
+    RiotImportRequest,
+    SourceInfo,
+)
 
 router = APIRouter(tags=["imports"])
 Db = Annotated[Session, Depends(get_db)]
@@ -41,6 +49,16 @@ def import_sample(db: Db) -> ImportResult:
 @router.post("/imports/riot")
 def import_riot(request: RiotImportRequest, db: Db) -> ImportResult:
     return service.import_riot(db, request)
+
+
+@router.get("/imports/grid")
+def get_grid_folder() -> GridFolder:
+    return service.grid_folder()
+
+
+@router.post("/imports/grid")
+def import_grid(request: GridImportRequest, db: Db) -> ImportResult:
+    return service.import_grid(db, request.event)
 
 
 @router.post("/imports/manual")

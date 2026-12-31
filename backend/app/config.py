@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from pydantic import SecretStr, field_validator
+from pydantic import AliasChoices, Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -18,10 +18,16 @@ class Settings(BaseSettings):
     sync_champions_on_start: bool = True
     load_sample_on_start: bool = True
     riot_api_key: SecretStr | None = None
-    grid_api_key: SecretStr | None = None
+    # Clone of the hackathon GRID data. By default it is looked for next to this project.
+    grid_data_dir: Path | None = Field(None, validation_alias=AliasChoices("LCI_GRID_DATA_DIR", "STL_DATA_DIR"))
     anthropic_api_key: SecretStr | None = None
     llm_model: str = "claude-sonnet-5-6"
     static_dir: Path | None = None  # built frontend, served by the API in the container
+
+    @field_validator("grid_data_dir", mode="before")
+    @classmethod
+    def _blank_is_unset(cls, value):
+        return value or None
 
     @field_validator("database_url")
     @classmethod

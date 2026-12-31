@@ -9,11 +9,11 @@ Imports never fill gaps. A blank or missing field means "the source does not say
 | One match by hand | `POST /imports/manual` | nothing |
 | Riot API | `POST /imports/riot` | `LCI_RIOT_API_KEY` |
 | Sample data | `POST /imports/sample` | nothing |
-| GRID | not implemented | a licence |
+| GRID hackathon data | `GET` and `POST /imports/grid`, or one file through `/imports/file` | the data folder |
 
 ## Rules for every import
 
-- Files are UTF-8, `.json` or `.csv`, up to 200 MB. The CSV format is detected from the header.
+- Files are UTF-8, `.json`, `.csv` or GRID `.jsonl` / `.jsonl.zst`, up to 200 MB. The CSV format is detected from the header.
 - A match is identified by its `external_id` (`game_id` / `gameid` in CSV). A match that is already stored is
   counted as a duplicate and skipped.
 - Champions may be written as Data Dragon id or display name (`MonkeyKing`, `Wukong`, `Kai'Sa`, `kaisa`). An
@@ -120,7 +120,42 @@ expire after 24 hours.
 
 ## GRID
 
-GRID provides official esports data under licence. The adapter only reports its status and makes no calls.
+Cloud9 publishes official GRID match files for the hackathon at
+[cloud9esports/stl-hackathon-2026-grid-starter](https://github.com/cloud9esports/stl-hackathon-2026-grid-starter):
+745 League of Legends series from 2025 and 2026 (LCK, LEC, LTA, LCS). No key is needed.
+
+1. Open a terminal in the folder that **contains** this project, so the data lands next to it, not inside it.
+   On Windows with the project on the Desktop: `cd $HOME\Desktop`.
+2. Download the League of Legends part (about 360 MB). A full `git clone` works too, but is about 1.4 GB.
+
+   ```
+   git clone --filter=blob:none --sparse https://github.com/cloud9esports/stl-hackathon-2026-grid-starter.git
+   cd stl-hackathon-2026-grid-starter
+   git sparse-checkout set lol meta
+   ```
+3. Start the app, open **MacroScout > Match data > GRID**, choose an event (or all of them) and import.
+
+Each event becomes its own dataset. Importing it again adds nothing twice. A single `events_<id>_grid.jsonl.zst`
+can also be uploaded on the File tab.
+
+**Licence.** The data is proprietary and may be used only for the hackathon and only while it runs, judging
+included. Do not commit it, copies of it or a database that holds it, and do not serve it from a public website:
+a public demo should run on the sample teams. `.gitignore` excludes the usual files. Read the
+[licence](https://github.com/cloud9esports/stl-hackathon-2026-grid-starter/blob/main/LICENSE.md) for the full terms.
+
+What is read, and its limits:
+
+- Results, champions, players, KDA, bans, pick order and objectives come from GRID's final state of each game.
+- Gold, kills and deaths at 15 minutes come from the last event before 15:00 that has both teams' gold, at most 30
+  seconds earlier.
+- **GRID does not record positions.** Roles are worked out from the five champions and stay unknown where a second
+  assignment is almost as good. In the 2025 and 2026 files about 8% of picks stay unknown. For players with at least
+  8 known roles, 98.7% match the role that player usually has. That is a consistency check, not a proof.
+- Series that GRID marks as invalid, and unfinished games, are rejected and listed.
+- Teams use their most recent name, matched by GRID's team id.
+
+Checked against all 745 series: 1,741 games in the index, 1,697 accepted, 44 in invalid series rejected. Every
+winner and every kill total equals the published index.
 
 ## Sample data
 
@@ -128,12 +163,12 @@ Six invented teams in an invented "Sample League". The matches are synthetic, ca
 are never mixed with real teams. Some values are missing on purpose. Regenerate the file from `backend/` with
 `python -m app.ingest.sample.generate`; the seed is fixed.
 
-## Keys
+## Settings
 
 Set these in `.env` in the project root. They are read by the backend only.
 
 | Variable | Purpose |
 |---|---|
 | `LCI_RIOT_API_KEY` | Riot API import |
-| `LCI_GRID_API_KEY` | reserved, currently unused |
+| `LCI_GRID_DATA_DIR` or `STL_DATA_DIR` | GRID data folder, if it is not next to the project |
 | `LCI_ANTHROPIC_API_KEY` | optional wording of scouting reports; not needed for imports |
