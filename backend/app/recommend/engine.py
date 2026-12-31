@@ -54,6 +54,10 @@ class _Raw:
     opponent_note: str | None = None
 
 
+def _times(n: int) -> str:
+    return {1: "once", 2: "twice"}.get(n, f"{n} times")
+
+
 def shrunk_win_rate(wins: int, picks: int) -> float:
     """Pull small samples towards 50% as if six more even games had been played."""
     return (wins + 3) / (picks + 6)
@@ -247,10 +251,10 @@ def _against_opponent(cat: Catalogue, cid: str, view: DraftView, t: OpponentTend
         rate = u.picks / t.games
         if good := cat.beats(cid, other):
             value += 25 * rate * good.strength
-            reasons.append((25 * rate * good.strength, f"good into {cat.name(other)}, which they played {u.picks} times"))
+            reasons.append((25 * rate * good.strength, f"good into {cat.name(other)}, which they played {_times(u.picks)}"))
         if bad := cat.beats(other, cid):
             value -= 25 * rate * bad.strength
-            reasons.append((25 * rate * bad.strength, f"exposed to {cat.name(other)}, which they played {u.picks} times"))
+            reasons.append((25 * rate * bad.strength, f"exposed to {cat.name(other)}, which they played {_times(u.picks)}"))
     key = max((k for k in t.style if k in _STYLE_ANSWERS), key=lambda k: t.style[k], default=None)
     if key and t.style[key] >= .55:
         attr, why = _STYLE_ANSWERS[key]
@@ -265,6 +269,9 @@ def _against_opponent(cat: Catalogue, cid: str, view: DraftView, t: OpponentTend
 
 
 def _composition_text(cat: Catalogue, raw: _Raw, view: DraftView, picker: Side, diff: float) -> str:
+    if len(raw.roles_after) == 1:
+        return (f"{'Better' if diff >= 0 else 'Weaker'} all-round ratings than the average open "
+                f"{ROLE_NAMES[raw.role].lower()} pick")
     before = {c.key: c for c in evaluate_comp(cat, picker, _filled(view.roles[picker]), {}).components}
     after = {c.key: c for c in evaluate_comp(cat, picker, raw.roles_after, {}).components}
     gains = sorted(((after[k].score - before[k].score, after[k].label.lower()) for k in after
