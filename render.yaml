@@ -1,4 +1,6 @@
 # Render blueprint: New > Blueprint > pick this repository.
+# No database: free Render databases expire after 30 days. The app keeps its data in the container, so a restart
+# or a sleep brings back the clean sample teams.
 services:
   - type: web
     name: lol-coach-intelligence
@@ -6,8 +8,5 @@ services:
     plan: free
     healthCheckPath: /api/v1/health
     envVars:
-      - key: LCI_DATABASE_URL
-        fromDatabase: { name: lol-coach-db, property: connectionString }
-databases:
-  - name: lol-coach-db
-    plan: free
+      - key: LCI_PUBLIC_DEMO
+        value: "true"

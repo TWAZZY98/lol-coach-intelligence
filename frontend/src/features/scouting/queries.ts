@@ -47,6 +47,11 @@ export const useSeriesList = () => useQuery({
   queryKey: ['series', 'list'], queryFn: () => api.get<SeriesSummary[]>('/series'), staleTime: 0,
 })
 
+/** True on a hosted copy that shows sample teams only. */
+export const usePublicDemo = () => useQuery({
+  queryKey: ['health'], queryFn: () => api.get<Schemas['Health']>('/health'), staleTime: Infinity,
+}).data?.public_demo ?? false
+
 export const useSources = () => useQuery({ queryKey: ['sources'], queryFn: () => api.get<SourceInfo[]>('/sources') })
 export const useDatasets = () => useQuery({ queryKey: ['datasets'], queryFn: () => api.get<DatasetInfo[]>('/datasets') })
 

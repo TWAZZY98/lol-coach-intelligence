@@ -75,8 +75,8 @@ network connection the bundled champion list is used and portraits show initials
 Optional settings are in [.env.example](.env.example). No key is needed for anything above except importing by
 Riot ID and AI wording of reports.
 
-**Host it:** `render.yaml` is a Render blueprint (New > Blueprint > this repository). Any host that runs a
-Dockerfile works. There are no user accounts, so everyone who opens a hosted copy shares the same data.
+**Host it:** set `LCI_PUBLIC_DEMO=true` for sample teams only and no imports. [docs/HOSTING.md](docs/HOSTING.md) covers a
+Linux server that already runs other sites, and Render.
 
 ## Try the main workflow
 

@@ -289,8 +289,8 @@ def _finish(cat: Catalogue, raw: _Raw, weights: dict[str, float], before: float 
     for key, weight in weights.items():
         value, text = raw.parts[key]
         parts.append(ScorePart(key=key, label=LABELS[key], score=round(50 if value is None else value, 1),
-                               weight=weight, informed=value is not None, explanation=text))
-    score = sum(p.score * p.weight for p in parts)
+                               weight=round(weight, 4), informed=value is not None, explanation=text))
+    score = sum(p.score * weights[p.key] for p in parts)
     pushes = sorted((p for p in parts if p.informed), key=lambda p: (p.score - 50) * p.weight, reverse=True)
     # "Main role: Mid" is true of most candidates, so it only appears among the parts.
     reasons = [p.explanation for p in pushes if p.score > 55 and p.key != "role_fit"

@@ -303,6 +303,24 @@ def test_the_index_cannot_point_outside_the_folder(client, folder):
     assert response.status_code == 422 and "missing from the data folder" in response.json()["message"]
 
 
+def test_a_public_demo_takes_no_match_data(client, db, folder, monkeypatch):
+    client.post("/imports/grid", json={"event": "Cup A"})
+    dataset = client.get("/datasets").json()[0]["id"]
+    monkeypatch.setattr(service.settings, "public_demo", True)
+    refused = [
+        upload(client, one_game()),
+        client.post("/imports/grid", json={"event": "Cup A"}),
+        client.post("/imports/riot", json={"game_name": "Ann", "tag_line": "EUW"}),
+        client.post("/imports/manual", json={}),
+        client.delete(f"/datasets/{dataset}"),
+    ]
+    assert [r.status_code for r in refused] == [403] * 5
+    assert client.get("/imports/grid").json() == {"found": False, "events": []}
+    assert client.post("/imports/sample").status_code == 200
+    with pytest.raises(RuntimeError, match="holds imported matches"):
+        service.require_sample_only(db)
+
+
 def test_folder_problems_are_explained(client, folder, monkeypatch, tmp_path):
     assert client.post("/imports/grid", json={"event": "Nope"}).status_code == 404
     monkeypatch.setattr(service.settings, "grid_data_dir", tmp_path / "missing")

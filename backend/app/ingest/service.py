@@ -249,7 +249,7 @@ def _grid_dir() -> Path | None:
 
 
 def grid_folder() -> GridFolder:
-    folder = _grid_dir()
+    folder = None if settings.public_demo else _grid_dir()
     return GridFolder(found=folder is not None, events=grid_adapter.list_events(folder) if folder else [])
 
 
@@ -373,6 +373,14 @@ def list_sources() -> list[SourceInfo]:
             detail="Synthetic matches between invented teams, for trying the app.",
         ),
     ]
+
+
+def require_sample_only(db: Session) -> None:
+    """A public demo refuses to start on a database that holds imported matches."""
+    if db.scalar(select(func.count()).select_from(Dataset).where(Dataset.is_sample.is_(False))):
+        raise RuntimeError(
+            "LCI_PUBLIC_DEMO is on, but this database holds imported matches. Use an empty database for the demo."
+        )
 
 
 def list_datasets(db: Session) -> list[DatasetInfo]:

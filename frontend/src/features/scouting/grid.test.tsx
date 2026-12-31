@@ -9,7 +9,7 @@ afterEach(() => vi.unstubAllGlobals())
 
 const counts = { source: 'grid', is_sample: false, duplicates: 0, issues: [] }
 
-function open(folder: object) {
+function open(folder: object, demo = false) {
   const imported: string[] = []
   vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input instanceof Request ? input.url : input)
@@ -21,6 +21,7 @@ function open(folder: object) {
         body = { ...counts, dataset_id: event, dataset_name: `GRID: ${event}`, imported: 3, rejected: 1 }
       } else body = folder
     }
+    if (url.includes('/health')) body = { status: 'ok', public_demo: demo }
     return new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } })
   })
   render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><ImportArea /></MemoryRouter></QueryClientProvider>)
@@ -41,4 +42,10 @@ test('explains how to get the data when the folder is missing', async () => {
   open({ found: false, events: [] })
   await userEvent.click(screen.getByRole('button', { name: 'GRID' }))
   expect(await screen.findByText(/git clone .*stl-hackathon-2026-grid-starter/)).toBeInTheDocument()
+})
+
+test('a public demo explains that imports are off', async () => {
+  open({ found: true, events: [] }, true)
+  expect(await screen.findByText(/imports are switched off/)).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'GRID' })).not.toBeInTheDocument()
 })
