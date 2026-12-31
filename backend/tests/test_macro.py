@@ -352,3 +352,11 @@ def test_tendencies_bridge(db):
     assert sum(use.picks for use in result.champions.values()) == 5 * result.games
     assert result.preferred_playstyles[Playstyle.SKIRMISH] > 0.3
     assert build_tendencies(db, "nobody") is None
+
+
+def test_an_objective_nobody_took_is_not_a_lost_race():
+    nobody = [game(first_baron=False) for _ in range(3)]
+    for row in nobody:
+        row.opponent.first_baron = False
+    stat = next(s for s in team_stats(nobody) if s.key == "first_baron_rate")
+    assert stat.value is None and stat.n == 0

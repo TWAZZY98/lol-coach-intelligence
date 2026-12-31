@@ -47,7 +47,7 @@ export function DraftBoard({ series, game }: { series: SeriesState; game: GameSt
     if (await post('act', '/actions', { champion_id: championId, expected_step: game.actions.length })) setPicked(null)
   }
   async function auto() {
-    if (await post('auto', '/auto-action')) setPicked(null)
+    if (await post('auto', '/auto-action', { expected_step: game.actions.length })) setPicked(null)
   }
   const toggleCompare = (id: string) => {
     setCompare(compared.includes(id) ? compared.filter((c) => c !== id) : [...compared, id].slice(0, MAX_COMPARE))

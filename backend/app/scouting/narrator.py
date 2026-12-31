@@ -67,13 +67,13 @@ NUMBER_WORDS = frozenset(
         "triple",
     }
 )
-_NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+_NUMBER = re.compile(r"[+\-−]?\d+(?:[.,]\d+)*%?")
 _WORD = re.compile(r"[A-Za-z][A-Za-z'’]*")
 _MID_SENTENCE_NAME = re.compile(r"(?<=[a-z,;] )[A-Z][A-Za-z'’]+")
 
 
 def _numbers(text: str) -> set[str]:
-    return {number.replace(",", "") for number in _NUMBER.findall(text)}
+    return {number.replace(",", "").replace("−", "-") for number in _NUMBER.findall(text)}
 
 
 def _words(text: str) -> set[str]:
@@ -149,4 +149,7 @@ def narrate(
             None,
             f"{TEMPLATE}: the LLM wording was rejected, it contained a {invention} not in the statements.",
         )
-    return text, f"Worded by {settings.llm_model} from the statements above; numbers and names were checked."
+    return text, (
+        f"Worded by {settings.llm_model} from the statements in this report. Numbers and names "
+        "were compared with them automatically; the statements remain the reference."
+    )

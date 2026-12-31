@@ -178,6 +178,12 @@ def test_inventions_are_rejected(text):
     assert narrative is None and "rejected" in source
 
 
+def test_a_flipped_sign_is_an_invention():
+    source = "Gold difference at 15 is -850 (n=9)"
+    assert narrator.find_invention("They lead by +850.", source, []) == "number +850"
+    assert narrator.find_invention("They trail by -850.", source, []) is None
+
+
 @pytest.mark.parametrize(
     ("fake", "expected"),
     [

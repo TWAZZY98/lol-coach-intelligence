@@ -133,6 +133,7 @@ def build_tendencies(db: Session, team_id: str) -> OpponentTendencies | None:
         return None
     profiles = load_profiles()
     archetype = classify(rows, profiles)
+    role_wins = Counter((p.champion_id, p.role) for row in rows if row.own.win for p in row.own.picks)
     return OpponentTendencies(
         team_id=team.id,
         team_name=team.name,
@@ -140,11 +141,13 @@ def build_tendencies(db: Session, team_id: str) -> OpponentTendencies | None:
         games=len(rows),
         champions={
             u.champion_id: OpponentTendencies.ChampionUse(
-                picks=u.picks, wins=u.wins, role_counts=u.roles, bans_against=u.bans_against
+                picks=u.picks, wins=u.wins, role_counts=u.roles, bans_against=u.bans_against,
+                role_wins={r: role_wins[u.champion_id, r] for r in u.roles}
             )
             for u in champion_usage(rows)
         },
         bans_by={ban.champion_id: ban.count for ban in bans_by(rows)},
+        ban_games=sum(bool(row.own.bans) for row in rows),
         style={s.key: round(s.score / 100, 3) for s in archetype.scores} if archetype else {},
         style_label=archetype.label if archetype else None,
         preferred_playstyles=_playstyle_shares(rows, profiles),

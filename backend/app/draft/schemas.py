@@ -2,7 +2,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, Field, model_validator
 
-from app.common import Role, Side
+from app.common import Role, Side, Text
 
 
 class ActionType(StrEnum):
@@ -152,15 +152,15 @@ class SeriesState(SeriesSummary):
 
 
 class SeriesCreate(BaseModel):
-    name: str = Field("Untitled series", max_length=120)
+    name: Text = Field("Untitled series", max_length=120)
     best_of: int = 5
     rules: RuleSet = Field(default_factory=RuleSet)
-    our_name: str = Field("Our team", max_length=60)
-    opponent_name: str | None = Field(None, max_length=60)
+    our_name: Text = Field("Our team", max_length=60)
+    opponent_name: Text | None = Field(None, max_length=60)
     opponent_team_id: str | None = None
     our_side: Side = Side.BLUE
     first_pick: Side = Side.BLUE
-    scheduled_for: str | None = None
+    scheduled_for: Text | None = Field(None, max_length=40)
 
     @model_validator(mode="after")
     def _best_of(self):
@@ -170,21 +170,25 @@ class SeriesCreate(BaseModel):
 
 
 class SeriesPatch(BaseModel):
-    name: str | None = Field(None, max_length=120)
-    our_name: str | None = Field(None, max_length=60)
-    opponent_name: str | None = Field(None, max_length=60)
+    name: Text | None = Field(None, max_length=120)
+    our_name: Text | None = Field(None, max_length=60)
+    opponent_name: Text | None = Field(None, max_length=60)
     opponent_team_id: str | None = None
-    scheduled_for: str | None = None
+    scheduled_for: Text | None = Field(None, max_length=40)
 
 
 class CloneRequest(BaseModel):
-    name: str | None = None
+    name: Text | None = Field(None, max_length=120)
     keep_games: int | None = Field(None, ge=0, description="Copy only the first N games; null = all")
 
 
 class ActionRequest(BaseModel):
     champion_id: str | None = None
     expected_step: int | None = Field(None, description="Rejects the action if the draft moved on meanwhile")
+
+
+class AutoActionRequest(BaseModel):
+    expected_step: int | None = None
 
 
 class RolesRequest(BaseModel):
@@ -197,4 +201,4 @@ class GamePatch(BaseModel):
     first_pick: Side | None = None
     winner: TeamKey | None = None
     clear_winner: bool = False
-    notes: str | None = Field(None, max_length=5000)
+    notes: Text | None = Field(None, max_length=5000)

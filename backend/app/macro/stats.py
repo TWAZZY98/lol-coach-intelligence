@@ -159,7 +159,10 @@ def team_stats(rows: Sequence[GameRow]) -> list[Stat]:
         )
 
     def first(name: str, label: str) -> Stat:
-        return rate(f"first_{name}_rate", label, [getattr(r.own, f"first_{name}") for r in rows], games)
+        flags = [(getattr(r.own, f"first_{name}"), getattr(r.opponent, f"first_{name}")) for r in rows]
+        # False on both sides means nobody took it. That is not "the opponent was first".
+        return rate(f"first_{name}_rate", label, [None if own is other is False else own for own, other in flags],
+                    games, empty="Not recorded or never taken in the analysed games.")
 
     return [
         win_rate(rows),

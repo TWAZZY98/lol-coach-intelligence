@@ -1,7 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.common import DomainError
+from app.common import DomainError, iso
 from app.ingest.names import curated_names
 from app.macro.service import team_profile
 from app.models import Report, RiotChampion, Team, new_id, now
@@ -28,7 +28,7 @@ def create_report(db: Session, team_id: str) -> ScoutingReport:
         team_name=profile.team.name,
         is_sample=profile.team.is_sample,
         games_analysed=profile.team.games,
-        created_at=created_at.isoformat(),
+        created_at=iso(created_at),
         headline=headline(profile),
         sections=sections,
         ban_targets=ban_targets(profile),

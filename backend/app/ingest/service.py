@@ -10,7 +10,7 @@ from typing import BinaryIO
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app.common import DomainError
+from app.common import DomainError, iso
 from app.config import settings
 from app.ingest.adapters import AdapterOutput
 from app.ingest.csv_adapter import read_csv
@@ -43,9 +43,12 @@ FIRST_FLAGS = ("first_pick", "first_blood", "first_dragon", "first_herald", "fir
 def team_slug(name: str, is_sample: bool) -> str:
     """Stable team id. The sample prefix is reserved, so sample and real teams can never share an id."""
     decomposed = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
-    slug = re.sub(r"[^a-z0-9]+", "-", decomposed.lower()).strip("-")
-    if not slug:  # e.g. a name written entirely in Hangul or Chinese characters
-        slug = "team-" + hashlib.sha256(name.strip().encode()).hexdigest()[:10]
+    slug = re.sub(r"[^a-z0-9]+", "-", decomposed.lower()).strip("-")[:60]
+    if any(c.isalnum() and not c.isascii() for c in unicodedata.normalize("NFKD", name)):
+        # Letters such as Hangul were dropped, so the rest alone could merge two different names.
+        digest = hashlib.sha256(name.strip().lower().encode()).hexdigest()[:10]
+        slug = f"{slug or 'team'}-{digest}"
+    slug = slug or "team-" + hashlib.sha256(name.strip().encode()).hexdigest()[:10]
     if is_sample:
         slug = SAMPLE_PREFIX + slug
     elif slug.startswith(SAMPLE_PREFIX):
@@ -338,7 +341,7 @@ def list_datasets(db: Session) -> list[DatasetInfo]:
             source=d.source,
             is_sample=d.is_sample,
             matches=count,
-            imported_at=d.imported_at.isoformat(),
+            imported_at=iso(d.imported_at),
             note=d.note,
         )
         for d, count in db.execute(query)

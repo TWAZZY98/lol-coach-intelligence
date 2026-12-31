@@ -11,6 +11,7 @@ class OpponentTendencies(BaseModel):
         picks: int
         wins: int
         role_counts: dict[Role, int]
+        role_wins: dict[Role, int] = Field(default_factory=dict)
         bans_against: int = 0    # times other teams banned it versus this team
 
     team_id: str
@@ -19,6 +20,7 @@ class OpponentTendencies(BaseModel):
     games: int
     champions: dict[str, ChampionUse]
     bans_by: dict[str, int]                         # what this team bans
+    ban_games: int                                  # games in which its bans were recorded
     style: dict[str, float] = Field(default_factory=dict, description="0-1 per strategic category key")
     style_label: str | None = None
     preferred_playstyles: dict[Playstyle, float] = Field(default_factory=dict, description="share of their picks")

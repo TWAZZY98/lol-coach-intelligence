@@ -1,12 +1,10 @@
 """Series persistence around the pure rules in rules.py."""
-from datetime import datetime
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import models
 from app.champions.catalogue import Catalogue
-from app.common import DomainError, Role, Side
+from app.common import DomainError, Role, Side, iso
 from app.draft import rules as R
 from app.draft.roles import assign_roles, check_roles
 from app.draft.schemas import (
@@ -24,9 +22,11 @@ from app.draft.schemas import (
 )
 
 
-def get_series(db: Session, series_id: str) -> models.Series:
-    # FOR UPDATE makes two simultaneous actions queue up on PostgreSQL; SQLite ignores it.
-    row = db.scalar(select(models.Series).where(models.Series.id == series_id).with_for_update())
+def get_series(db: Session, series_id: str, *, for_update: bool = False) -> models.Series:
+    query = select(models.Series).where(models.Series.id == series_id)
+    if for_update:  # makes two simultaneous actions queue up on PostgreSQL; SQLite ignores it
+        query = query.with_for_update()
+    row = db.scalar(query)
     if row is None:
         raise DomainError("NOT_FOUND", "Series not found.", 404)
     return row
@@ -66,7 +66,7 @@ def create_series(db: Session, body: SeriesCreate) -> models.Series:
     scouted = _team_name(db, body.opponent_team_id)
     series = models.Series(
         name=body.name.strip() or "Untitled series", best_of=body.best_of, rules=body.rules.model_dump(mode="json"),
-        our_name=body.our_name, opponent_name=body.opponent_name or scouted or "Opponent",
+        our_name=body.our_name, opponent_name=body.opponent_name or (scouted or "Opponent")[:60],
         opponent_team_id=body.opponent_team_id, scheduled_for=body.scheduled_for)
     blue = TeamKey.US if body.our_side is Side.BLUE else TeamKey.THEM
     series.games = [_new_game(n, blue, body.first_pick) for n in range(1, body.best_of + 1)]
@@ -86,7 +86,7 @@ def patch_series(db: Session, series: models.Series, body: SeriesPatch) -> None:
         scouted = _team_name(db, changes["opponent_team_id"])
         series.opponent_team_id = changes.pop("opponent_team_id")
         if scouted and not changes.get("opponent_name"):
-            series.opponent_name = scouted
+            series.opponent_name = scouted[:60]
     if "scheduled_for" in changes:
         series.scheduled_for = changes.pop("scheduled_for")
     for key, value in changes.items():
@@ -149,15 +149,19 @@ def _require_editable(series: models.Series, game: models.Game) -> None:
         raise DomainError("GAME_LOCKED", block)
 
 
-def act(db: Session, series: models.Series, game: models.Game, catalogue: Catalogue,
-        champion_id: str | None, expected_step: int | None) -> None:
-    _require_editable(series, game)
-    if expected_step is not None and expected_step != len(game.actions):
-        raise DomainError("STALE_STEP", "The draft has moved on. Refresh and try again.")
+def _check(series: models.Series, game: models.Game, catalogue: Catalogue, champion_id: str | None) -> None:
     try:
         R.check_action(previous_drafts(series, game), draft_of(game), rules_of(series), champion_id, catalogue.ids)
     except DomainError as e:
         raise DomainError(e.code, _names(e.message, series), e.status) from None
+
+
+def act(db: Session, series: models.Series, game: models.Game, catalogue: Catalogue,
+        champion_id: str | None, expected_step: int | None) -> None:
+    _require_editable(series, game)
+    if expected_step is not None and expected_step != len(game.actions):
+        raise DomainError("STALE_STEP", "The draft has moved on. Check the board and try again.")
+    _check(series, game, catalogue, champion_id)
     game.actions = [*game.actions, champion_id]
     game.redo_stack = []
     _drop_stale_roles(series, game)
@@ -180,9 +184,10 @@ def redo(db: Session, series: models.Series, game: models.Game, catalogue: Catal
     if not game.redo_stack:
         raise DomainError("NOTHING_TO_REDO", "There is nothing to redo.")
     champion_id = game.redo_stack[-1]
-    R.check_action(previous_drafts(series, game), draft_of(game), rules_of(series), champion_id, catalogue.ids)
+    _check(series, game, catalogue, champion_id)
     game.actions = [*game.actions, champion_id]
     game.redo_stack = game.redo_stack[:-1]
+    _drop_stale_roles(series, game)
     _touch(db, series)
 
 
@@ -280,16 +285,15 @@ def summary(series: models.Series) -> SeriesSummary:
     score = {k: sum(g.winner == k.value for g in series.games) for k in TeamKey}
     decided = _decided_before(series, series.best_of + 1)
     rules = rules_of(series)
-    pending = [g.number for g in series.games
-               if not (R.is_complete(draft_of(g), rules) and g.winner)]
-
-    def iso(value: datetime) -> str:
-        return value.isoformat() if value.tzinfo else value.isoformat() + "+00:00"
+    pending = [g for g in series.games if not (R.is_complete(draft_of(g), rules) and g.winner)]
+    latest = max((g.number for g in series.games if g.actions), default=1)
+    if all(g.number != latest for g in pending):  # the latest game has a result, so the next one is up
+        latest = min(latest + 1, series.best_of)
 
     return SeriesSummary(
         id=series.id, name=series.name, best_of=series.best_of, rules=rules, our_name=series.our_name,
         opponent_name=series.opponent_name, opponent_team_id=series.opponent_team_id,
-        scheduled_for=series.scheduled_for, current_game=decided or (pending[0] if pending else series.best_of),
+        scheduled_for=series.scheduled_for, current_game=decided or latest,
         games_started=sum(bool(g.actions) for g in series.games), score=score,
         finished=decided is not None or not pending, created_at=iso(series.created_at), updated_at=iso(series.updated_at))
 

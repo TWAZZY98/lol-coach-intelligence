@@ -1,0 +1,13 @@
+# Render blueprint: New > Blueprint > pick this repository.
+services:
+  - type: web
+    name: lol-coach-intelligence
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: LCI_DATABASE_URL
+        fromDatabase: { name: lol-coach-db, property: connectionString }
+databases:
+  - name: lol-coach-db
+    plan: free

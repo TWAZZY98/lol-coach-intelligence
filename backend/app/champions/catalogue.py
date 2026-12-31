@@ -7,13 +7,13 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.champions.schemas import Champion, ChampionCatalogue, Ratings, Relation, RiotData
-from app.common import Role
+from app.common import Role, iso
 from app.config import settings
 from app.models import RiotChampion
 
 DATA = Path(__file__).parent / "data"
 # Only used for portrait links before the first sync; any published version works.
-FALLBACK_VERSION = "16.18.1"
+FALLBACK_VERSION = "16.24.1"
 CURATED_NOTE = ("Roles, playstyles, ratings, synergies and counters are hand-written coaching judgement, "
                 "not measured statistics. Names, tags and base stats come from Riot Data Dragon.")
 
@@ -95,7 +95,7 @@ def build_catalogue(riot_rows: list[RiotChampion]) -> Catalogue:
                 strong_against=[], **_images(row.id, version))
         champion.name, champion.key, champion.riot = row.name, row.key, riot
     synced = max((r.synced_at for r in riot_rows), default=None)
-    return Catalogue(champions, version if riot_rows else None, synced.isoformat() if synced else None)
+    return Catalogue(champions, version if riot_rows else None, iso(synced) if synced else None)
 
 
 _cache: Catalogue | None = None

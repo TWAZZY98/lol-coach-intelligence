@@ -385,6 +385,11 @@ def test_manual_match(client):
     assert client.post("/imports/manual", json={"external_id": "x"}).status_code == 422
 
 
+def test_team_names_in_other_scripts_stay_apart():
+    slugs = {service.team_slug(name, False) for name in ("하이#KR1", "페이커#KR1", "KR1")}
+    assert len(slugs) == 3 and service.team_slug("KR1", False) == "kr1"
+
+
 def test_team_slugs():
     assert service.team_slug("Équipe  One!", False) == "equipe-one"
     assert service.team_slug("Alpha", True) == "sample-alpha"

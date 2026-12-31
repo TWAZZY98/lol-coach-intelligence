@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app import models
 from app.champions.catalogue import Catalogue, get_catalogue
@@ -9,6 +9,7 @@ from app.db import get_db
 from app.draft import advisor, service
 from app.draft.schemas import (
     ActionRequest,
+    AutoActionRequest,
     CloneRequest,
     GamePatch,
     RolesRequest,
@@ -31,7 +32,8 @@ def catalogue(db: Session = Depends(get_db)) -> Catalogue:
 
 @router.get("/series")
 def list_series(db: Session = Depends(get_db)) -> list[SeriesSummary]:
-    rows = db.scalars(select(models.Series).order_by(models.Series.updated_at.desc()))
+    newest = select(models.Series).order_by(models.Series.updated_at.desc())
+    rows = db.scalars(newest.options(selectinload(models.Series.games)))
     return [service.summary(s) for s in rows]
 
 
@@ -49,14 +51,14 @@ def get_series(series_id: str, db: Session = Depends(get_db), cat: Catalogue = D
 @router.patch("/series/{series_id}")
 def patch_series(series_id: str, body: SeriesPatch, db: Session = Depends(get_db),
                  cat: Catalogue = Depends(catalogue)) -> SeriesState:
-    series = service.get_series(db, series_id)
+    series = service.get_series(db, series_id, for_update=True)
     service.patch_series(db, series, body)
     return service.series_state(series, cat)
 
 
 @router.delete("/series/{series_id}", status_code=204)
 def delete_series(series_id: str, db: Session = Depends(get_db)) -> None:
-    db.delete(service.get_series(db, series_id))
+    db.delete(service.get_series(db, series_id, for_update=True))
     db.commit()
 
 
@@ -70,7 +72,7 @@ def clone_series(series_id: str, body: CloneRequest, db: Session = Depends(get_d
 @router.patch(GAME)
 def patch_game(series_id: str, number: int, body: GamePatch, db: Session = Depends(get_db),
                cat: Catalogue = Depends(catalogue)) -> SeriesState:
-    series = service.get_series(db, series_id)
+    series = service.get_series(db, series_id, for_update=True)
     service.patch_game(db, series, service.get_game(series, number), body)
     return service.series_state(series, cat)
 
@@ -78,7 +80,7 @@ def patch_game(series_id: str, number: int, body: GamePatch, db: Session = Depen
 @router.post(GAME + "/actions")
 def act(series_id: str, number: int, body: ActionRequest, db: Session = Depends(get_db),
         cat: Catalogue = Depends(catalogue)) -> SeriesState:
-    series = service.get_series(db, series_id)
+    series = service.get_series(db, series_id, for_update=True)
     service.act(db, series, service.get_game(series, number), cat, body.champion_id, body.expected_step)
     return service.series_state(series, cat)
 
@@ -86,7 +88,7 @@ def act(series_id: str, number: int, body: ActionRequest, db: Session = Depends(
 @router.post(GAME + "/undo")
 def undo(series_id: str, number: int, db: Session = Depends(get_db),
          cat: Catalogue = Depends(catalogue)) -> SeriesState:
-    series = service.get_series(db, series_id)
+    series = service.get_series(db, series_id, for_update=True)
     service.undo(db, series, service.get_game(series, number))
     return service.series_state(series, cat)
 
@@ -94,7 +96,7 @@ def undo(series_id: str, number: int, db: Session = Depends(get_db),
 @router.post(GAME + "/redo")
 def redo(series_id: str, number: int, db: Session = Depends(get_db),
          cat: Catalogue = Depends(catalogue)) -> SeriesState:
-    series = service.get_series(db, series_id)
+    series = service.get_series(db, series_id, for_update=True)
     service.redo(db, series, service.get_game(series, number), cat)
     return service.series_state(series, cat)
 
@@ -102,7 +104,7 @@ def redo(series_id: str, number: int, db: Session = Depends(get_db),
 @router.post(GAME + "/reset")
 def reset(series_id: str, number: int, db: Session = Depends(get_db),
           cat: Catalogue = Depends(catalogue)) -> SeriesState:
-    series = service.get_series(db, series_id)
+    series = service.get_series(db, series_id, for_update=True)
     service.reset(db, series, service.get_game(series, number))
     return service.series_state(series, cat)
 
@@ -110,21 +112,21 @@ def reset(series_id: str, number: int, db: Session = Depends(get_db),
 @router.put(GAME + "/roles")
 def set_roles(series_id: str, number: int, body: RolesRequest, db: Session = Depends(get_db),
               cat: Catalogue = Depends(catalogue)) -> SeriesState:
-    series = service.get_series(db, series_id)
+    series = service.get_series(db, series_id, for_update=True)
     service.set_roles(db, series, service.get_game(series, number), body.side, body.roles)
     return service.series_state(series, cat)
 
 
 @router.post(GAME + "/auto-action")
-def auto_action(series_id: str, number: int, db: Session = Depends(get_db),
+def auto_action(series_id: str, number: int, body: AutoActionRequest | None = None, db: Session = Depends(get_db),
                 cat: Catalogue = Depends(catalogue)) -> SeriesState:
     """Play the current step with the top recommendation for whichever team is on turn."""
-    series = service.get_series(db, series_id)
+    series = service.get_series(db, series_id, for_update=True)
     game = service.get_game(series, number)
     best = advisor.recommendations(db, series, game, cat, limit=1)
     if not best.items:
         raise DomainError("NO_RECOMMENDATION", "No legal recommendation is available for this step.")
-    service.act(db, series, game, cat, best.items[0].champion_id, None)
+    service.act(db, series, game, cat, best.items[0].champion_id, body and body.expected_step)
     return service.series_state(series, cat)
 
 

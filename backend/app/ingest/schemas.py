@@ -1,7 +1,7 @@
 """Normalised match format. Every adapter converts its source into these models."""
 from pydantic import BaseModel, Field, model_validator
 
-from app.common import Role, Side
+from app.common import Role, Side, Text
 
 
 class ObjectiveCounts(BaseModel):
@@ -17,7 +17,7 @@ class ObjectiveCounts(BaseModel):
 class PickRecord(BaseModel):
     champion_id: str
     role: Role | None = None
-    player: str | None = None
+    player: Text | None = Field(None, max_length=80)
     kills: int | None = Field(None, ge=0)
     deaths: int | None = Field(None, ge=0)
     assists: int | None = Field(None, ge=0)
@@ -25,7 +25,7 @@ class PickRecord(BaseModel):
 
 
 class TeamRecord(BaseModel):
-    name: str = Field(min_length=1, max_length=80)
+    name: Text = Field(min_length=1, max_length=80)
     side: Side
     win: bool
     picks: list[PickRecord] = Field(min_length=1, max_length=5)
@@ -45,12 +45,12 @@ class TeamRecord(BaseModel):
 
 
 class MatchRecord(BaseModel):
-    external_id: str = Field(min_length=1, max_length=120)
-    date: str | None = None
-    league: str | None = None
-    patch: str | None = None
+    external_id: Text = Field(min_length=1, max_length=120)
+    date: Text | None = Field(None, max_length=40)
+    league: Text | None = Field(None, max_length=80)
+    patch: Text | None = Field(None, max_length=20)
     game_in_series: int | None = None
-    duration_seconds: int | None = Field(None, gt=0)
+    duration_seconds: int | None = Field(None, gt=0, le=6 * 3600)
     teams: list[TeamRecord] = Field(min_length=2, max_length=2)
 
     @model_validator(mode="after")

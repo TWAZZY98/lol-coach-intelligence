@@ -652,6 +652,23 @@
       }
      }
     ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/AutoActionRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
     "responses": {
      "200": {
       "description": "Successful Response",
@@ -1631,6 +1648,23 @@
     ],
     "title": "ArchetypeScore"
    },
+   "AutoActionRequest": {
+    "properties": {
+     "expected_step": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expected Step"
+     }
+    },
+    "type": "object",
+    "title": "AutoActionRequest"
+   },
    "BanUsage": {
     "properties": {
      "champion_id": {
@@ -1951,7 +1985,8 @@
      "name": {
       "anyOf": [
        {
-        "type": "string"
+        "type": "string",
+        "maxLength": 120
        },
        {
         "type": "null"
@@ -2707,7 +2742,8 @@
      "date": {
       "anyOf": [
        {
-        "type": "string"
+        "type": "string",
+        "maxLength": 40
        },
        {
         "type": "null"
@@ -2718,7 +2754,8 @@
      "league": {
       "anyOf": [
        {
-        "type": "string"
+        "type": "string",
+        "maxLength": 80
        },
        {
         "type": "null"
@@ -2729,7 +2766,8 @@
      "patch": {
       "anyOf": [
        {
-        "type": "string"
+        "type": "string",
+        "maxLength": 20
        },
        {
         "type": "null"
@@ -2752,6 +2790,7 @@
       "anyOf": [
        {
         "type": "integer",
+        "maximum": 21600.0,
         "exclusiveMinimum": 0.0
        },
        {
@@ -3026,7 +3065,8 @@
      "player": {
       "anyOf": [
        {
-        "type": "string"
+        "type": "string",
+        "maxLength": 80
        },
        {
         "type": "null"
@@ -3982,7 +4022,8 @@
      "scheduled_for": {
       "anyOf": [
        {
-        "type": "string"
+        "type": "string",
+        "maxLength": 40
        },
        {
         "type": "null"
@@ -4046,7 +4087,8 @@
      "scheduled_for": {
       "anyOf": [
        {
-        "type": "string"
+        "type": "string",
+        "maxLength": 40
        },
        {
         "type": "null"

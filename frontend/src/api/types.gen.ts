@@ -592,6 +592,11 @@ export interface components {
             /** Evidence */
             evidence: string[];
         };
+        /** AutoActionRequest */
+        AutoActionRequest: {
+            /** Expected Step */
+            expected_step?: number | null;
+        };
         /** BanUsage */
         BanUsage: {
             /** Champion Id */
@@ -2124,7 +2129,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AutoActionRequest"] | null;
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {

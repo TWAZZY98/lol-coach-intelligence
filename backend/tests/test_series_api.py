@@ -168,3 +168,27 @@ def test_pool_outlook(client):
     assert pool["locked_total"] == 30
     assert all(r["viable_left"] < r["viable_total"] for r in pool["blue"])
     assert pool["red"][0]["known_left"] is not None and pool["blue"][0]["known_left"] is None
+
+
+def test_redo_drops_a_role_assignment_made_for_fewer_picks(client):
+    sid = new_series(client)["id"]
+    path = f"/series/{sid}/games/1"
+    for c in [None] * 6 + ["Tristana", "Vi", "Jax", "Anivia"]:
+        post(client, path + "/actions", {"champion_id": c})
+    post(client, path + "/undo")
+    client.put(API + path + "/roles", json={"side": "BLUE", "roles": {"MID": "Tristana"}})
+    blue = post(client, path + "/redo")["games"][0]["blue"]
+    assert not blue["roles_manual"] and {"Tristana", "Anivia"} <= set(blue["roles"].values())
+
+
+def test_current_game_follows_the_draft_not_the_results(client):
+    sid = new_series(client)["id"]
+    autoplay(client, sid, 1)
+    assert post(client, f"/series/{sid}/games/2/auto-action")["current_game"] == 2
+    assert client.post(f"{API}/series/{sid}/games/2/auto-action", json={"expected_step": 0}).status_code == 409
+
+
+def test_text_is_safe_for_postgres(client):
+    s = new_series(client, name="A\x00B")
+    assert s["name"] == "AB"
+    assert client.post(f"{API}/series", json={"scheduled_for": "x" * 41}).status_code == 422

@@ -1,7 +1,7 @@
 """Scoring and recommendations against the shipped champion data."""
 import pytest
 
-from app.champions.catalogue import build_catalogue
+from app.champions.catalogue import Catalogue, build_catalogue
 from app.common import Role, Side
 from app.draft.roles import assign_roles
 from app.evaluation.scoring import evaluate_draft, matchup
@@ -28,7 +28,7 @@ def view(cat, blue=(), red=(), side=Side.BLUE, action="PICK", blocked=()):
 
 def tendencies(**champions):
     return OpponentTendencies(
-        team_id="x", team_name="Rivals", is_sample=True, games=10, bans_by={},
+        team_id="x", team_name="Rivals", is_sample=True, games=10, bans_by={}, ban_games=10,
         champions={c: {"picks": p, "wins": w, "role_counts": {r: p}} for c, (p, w, r) in champions.items()})
 
 
@@ -109,3 +109,43 @@ def test_the_scouted_team_drafts_its_own_champions(cat):
 
 def test_full_team_gets_no_pick_suggestions(cat):
     assert recommend(cat, view(cat, list(STANDARD_COMP.values()))).items == []
+
+
+# --- regressions found in review ----------------------------------------------------------------
+
+def test_an_unrated_ally_does_not_hide_a_role(cat):
+    newcomer = cat.champions["Ahri"].model_copy(update={
+        "id": "Newcomer", "name": "Newcomer", "curated": False, "roles": {}, "ratings": None,
+        "synergies": [], "counters": [], "strong_against": []})
+    bigger = Catalogue({**cat.champions, "Newcomer": newcomer})
+    recs = recommend(bigger, view(bigger, ["Newcomer"]), limit=200)
+    assert set(recs.open_roles) == set(Role) == {r.role for r in recs.items}
+
+
+def test_first_picks_stay_near_the_middle(cat):
+    parts = [next(p for p in r.parts if p.key == "composition").score
+             for r in recommend(cat, view(cat), limit=200).items]
+    assert min(parts) > 20 and max(parts) < 80
+
+
+def test_no_denial_credit_for_a_champion_they_already_used_up(cat):
+    t = tendencies(Azir=(8, 7, M))
+    board = view(cat)
+    board.blocked = {Side.BLUE: set(), Side.RED: {"Azir"}}  # soft Fearless, sides may differ
+    note = recommend(cat, board, tendencies=t, opponent_side=Side.RED, only=["Azir"]).items[0].opponent_note
+    assert "takes away" not in note.lower()
+
+
+def test_unrecorded_bans_are_not_reported_as_zero(cat):
+    t = tendencies(Azir=(8, 7, M)).model_copy(update={"ban_games": 0})
+    item = recommend(cat, view(cat, side=Side.RED, action="BAN"), tendencies=t, opponent_side=Side.RED).items[0]
+    part = next(p for p in item.parts if p.key == "opponent")
+    assert not part.informed and "No recorded bans" in part.explanation
+
+
+def test_matchup_reason_points_the_same_way_as_its_score(cat):
+    for red in (["Garen", "Vi", "Syndra", "Jinx"], ["Malphite", "LeeSin", "Zed", "Draven", "Morgana"]):
+        for r in recommend(cat, view(cat, red=red), limit=200).items:
+            part = next(p for p in r.parts if p.key == "counter")
+            assert not (part.score > 50 and part.explanation.startswith("Struggles"))
+            assert not (part.score < 50 and part.explanation.startswith("Good into"))

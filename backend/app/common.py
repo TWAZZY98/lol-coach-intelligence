@@ -1,5 +1,9 @@
 """Vocabulary shared by every module. Keep this file free of business logic."""
+from datetime import UTC, datetime
 from enum import StrEnum
+from typing import Annotated
+
+from pydantic import AfterValidator
 
 
 class Role(StrEnum):
@@ -28,6 +32,15 @@ class Provenance(StrEnum):
     RIOT = "RIOT"          # Riot Data Dragon / Riot API
     CURATED = "CURATED"    # hand-written coaching judgement, not a measurement
     COMPUTED = "COMPUTED"  # derived from imported matches or from the values above
+
+
+# PostgreSQL text cannot hold NUL characters.
+Text = Annotated[str, AfterValidator(lambda s: s.replace("\x00", "").strip())]
+
+
+def iso(value: datetime) -> str:
+    """SQLite forgets time zones; everything is stored in UTC."""
+    return (value if value.tzinfo else value.replace(tzinfo=UTC)).isoformat()
 
 
 class DomainError(Exception):
