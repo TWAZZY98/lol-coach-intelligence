@@ -21,11 +21,8 @@ from app.recommend.schemas import (
     RolePool,
     ScorePart,
 )
+from app.weights import BAN_WEIGHTS, PICK_WEIGHTS
 
-PICK_WEIGHTS = {"composition": .24, "synergy": .21, "counter": .21, "role_fit": .12, "opponent": .12,
-                "safety": .06, "flexibility": .04}
-BAN_WEIGHTS = {"opponent": .38, "counter": .20, "synergy": .16, "composition": .10, "role_fit": .06,
-               "flexibility": .10}
 LABELS = {"composition": "Composition", "synergy": "Synergy", "counter": "Matchups", "role_fit": "Role fit",
           "opponent": "Opponent", "safety": "Counter risk", "flexibility": "Flexibility"}
 MIN_VIABILITY = .3

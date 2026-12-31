@@ -4,9 +4,10 @@ import pytest
 from app.champions.catalogue import build_catalogue
 from app.common import Role, Side
 from app.draft.roles import assign_roles
-from app.evaluation.scoring import WEIGHTS, evaluate_draft, matchup
-from app.recommend.engine import BAN_WEIGHTS, PICK_WEIGHTS, DraftView, recommend
+from app.evaluation.scoring import evaluate_draft, matchup
+from app.recommend.engine import DraftView, recommend
 from app.recommend.schemas import OpponentTendencies
+from app.weights import BAN_WEIGHTS, COMPOSITION_WEIGHTS, PICK_WEIGHTS
 
 T, J, M, A, S = Role
 STANDARD_COMP = {T: "Ornn", J: "Sejuani", M: "Ahri", A: "Jinx", S: "Thresh"}
@@ -31,7 +32,7 @@ def tendencies(**champions):
         champions={c: {"picks": p, "wins": w, "role_counts": {r: p}} for c, (p, w, r) in champions.items()})
 
 
-@pytest.mark.parametrize("weights", [WEIGHTS, PICK_WEIGHTS, BAN_WEIGHTS])
+@pytest.mark.parametrize("weights", [COMPOSITION_WEIGHTS, PICK_WEIGHTS, BAN_WEIGHTS])
 def test_weights_sum_to_one(weights):
     assert sum(weights.values()) == pytest.approx(1)
 

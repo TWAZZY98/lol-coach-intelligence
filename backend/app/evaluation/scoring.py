@@ -19,15 +19,10 @@ from app.evaluation.schemas import (
     LaneMatchup,
     PairSynergy,
 )
+from app.weights import COMPOSITION_WEIGHTS
 
 DISCLAIMER = ("Composition scores combine curated ratings with fixed weights. They compare drafts on paper "
               "and are not win probabilities.")
-
-WEIGHTS = {
-    "synergy": .14, "matchups": .12, "crowd_control": .09, "frontline": .09, "engage": .08,
-    "damage_balance": .08, "teamfight": .08, "scaling": .08, "early_game": .08, "objective": .07,
-    "disengage": .05, "split_push": .04,
-}
 
 # A team needs one or two champions to supply these, so the best ones count most.
 _SPECIALIST = {
@@ -187,11 +182,11 @@ def evaluate_comp(cat: Catalogue, side: Side, mine: dict[Role, str], theirs: dic
         raw[key] = (label, _shared_score(attr, values),
                     f"Average rating {sum(values) / n:.1f} of 5, led by {_names(top)}", [c.id for c in top])
 
-    active = sum(WEIGHTS[k] for k, v in raw.items() if v[1] is not None)
+    active = sum(COMPOSITION_WEIGHTS[k] for k, v in raw.items() if v[1] is not None)
     components = [Component(key=k, label=raw[k][0], score=round(raw[k][1] or 0, 1),
-                            weight=round(WEIGHTS[k] / active, 4) if raw[k][1] is not None else 0,
-                            explanation=raw[k][2], contributors=raw[k][3]) for k in WEIGHTS]
-    total = sum(raw[k][1] * WEIGHTS[k] for k in WEIGHTS if raw[k][1] is not None) / active
+                            weight=round(COMPOSITION_WEIGHTS[k] / active, 4) if raw[k][1] is not None else 0,
+                            explanation=raw[k][2], contributors=raw[k][3]) for k in COMPOSITION_WEIGHTS]
+    total = sum(raw[k][1] * COMPOSITION_WEIGHTS[k] for k in COMPOSITION_WEIGHTS if raw[k][1] is not None) / active
     curve = {p: round(_shared_score(p, [getattr(c.ratings, p) for c in champs]), 1) for p in ("early", "mid", "late")}
     return CompEvaluation(
         side=side, champion_count=len(mine), total=round(total, 1), components=components,
@@ -229,9 +224,9 @@ def _findings(champs: list[Champion], share: dict[str, float], pairs: list[PairS
             kind = "physical" if share["physical"] >= .5 else "magic"
             out.append(Finding(severity=gap, text=f"{top:.0%} {kind} damage. The enemy can stack one resistance."))
         if curve["late"] - curve["early"] >= 35:
-            out.append(Finding(severity="warning", text="Scales well but is weak early. Plan for conceding first objectives."))
+            out.append(Finding(severity="warning", text="Weak early, strong late. Plan for conceding first objectives."))
         if curve["early"] - curve["late"] >= 35:
-            out.append(Finding(severity="warning", text="Strong early, falls off late. Needs to turn an early lead into objectives."))
+            out.append(Finding(severity="warning", text="Strong early, weak late. Needs to turn a lead into objectives."))
         if best("frontline") >= 4 and best("engage") >= 4:
             out.append(Finding(severity="good", text="Has a durable front line and reliable engage."))
     for p in pairs[:2]:
